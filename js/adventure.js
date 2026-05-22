@@ -2,12 +2,10 @@
 
 /**
  * 📖 AVENTURE TEXTUELLE EN RUSSE
- * Scènes originales du concept : forêt mystérieuse, choix, vocabulaire
  */
 
 // ===== SCÈNES =====
 const SCENES = {
-  // ========== DÉBUT : FORÊT MYSTÉRIEUSE ==========
   debut: {
     id: 'debut',
     title: '🌲 Commencer l\'Aventure',
@@ -34,8 +32,6 @@ Que faites-vous ?`,
       { id: 'aide', text: '📢 Appeler à l\'aide', fr: 'Appeler à l\'aide', next: 'etranger' },
     ],
   },
-
-  // ========== SCÈNE 1 : FORÊT MYSTÉRIEUSE ==========
   scene1: {
     id: 'scene1',
     title: '🌲 Scène 1 : La Forêt Mystérieuse',
@@ -56,8 +52,6 @@ Que faites-vous ?`,
       { id: 'retour', text: '🔙 Retourner sur vos pas', fr: 'Retourner sur vos pas', next: 'debut' },
     ],
   },
-
-  // ========== CLAIRIÈRE ==========
   clairiere: {
     id: 'clairiere',
     title: '🌿 La Clairière',
@@ -78,8 +72,6 @@ Que faites-vous ?`,
       { id: 'fleurs', text: '🌸 Cueillir des fleurs', fr: 'Cueillir des fleurs', next: 'village' },
     ],
   },
-
-  // ========== GROTTE (abri) ==========
   grotte: {
     id: 'grotte',
     title: '🕳️ La Grotte',
@@ -100,8 +92,6 @@ Que faites-vous ?`,
       { id: 'partir', text: '🚶 Chercher ailleurs', fr: 'Chercher ailleurs', next: 'scene1' },
     ],
   },
-
-  // ========== ÉTRANGER (appel à l'aide) ==========
   etranger: {
     id: 'etranger',
     title: '👤 L\'Étranger',
@@ -124,8 +114,6 @@ Que faites-vous ?`,
       { id: 'merci', text: '🙏 Le remercier', fr: 'Le remercier', next: 'village' },
     ],
   },
-
-  // ========== RIVIÈRE ==========
   riviere: {
     id: 'riviere',
     title: '🏞️ La Rivière',
@@ -146,8 +134,6 @@ Que faites-vous ?`,
       { id: 'rives', text: '🚶 Longer la rivière', fr: 'Longer la rivière', next: 'cabane' },
     ],
   },
-
-  // ========== SYMBOLES ==========
   symboles: {
     id: 'symboles',
     title: '🔮 Les Symboles Mystérieux',
@@ -168,8 +154,6 @@ Que faites-vous ?`,
       { id: 'ignorer', text: '🚶 Ignorer et continuer', fr: 'Ignorer et continuer', next: 'clairiere' },
     ],
   },
-
-  // ========== CABANE ==========
   cabane: {
     id: 'cabane',
     title: '🏚️ La Cabane',
@@ -191,8 +175,6 @@ Que faites-vous ?`,
       { id: 'demander', text: '🗺️ Demander la route', fr: 'Demander la route', next: 'village' },
     ],
   },
-
-  // ========== TRÉSOR ==========
   tresor: {
     id: 'tresor',
     title: '💎 Le Trésor Caché',
@@ -214,8 +196,6 @@ Que faites-vous ?`,
       { id: 'cacher', text: '🕵️ Le cacher et explorer', fr: 'Le cacher et explorer', next: 'cabane' },
     ],
   },
-
-  // ========== NAUFRAGE ==========
   naufrage: {
     id: 'naufrage',
     title: '🌊 Le Naufrage',
@@ -236,8 +216,6 @@ Que faites-vous ?`,
       { id: 'secher', text: '🔥 Se sécher près du feu', fr: 'Se sécher près du feu', next: 'cabane' },
     ],
   },
-
-  // ========== VILLAGE ==========
   village: {
     id: 'village',
     title: '🏘️ Le Village',
@@ -260,24 +238,13 @@ Que faites-vous ?`,
       { id: 'explorer', text: '🏪 Explorer le marché', fr: 'Explorer le marché', next: 'final_reussi' },
     ],
   },
-
-  // ========== FINALE : RÉUSSI ==========
   final_reussi: {
     id: 'final_reussi',
     title: '🎉 Félicitations !',
     image: '🎉🌟🏆🇷🇺',
     description: `🌟 <strong>FÉLICITATIONS !</strong> 🌟<br><br>
 Vous avez réussi votre <strong>aventure en russe</strong> !<br><br>
-Vous avez appris du vocabulaire et des phrases en russe :<br>
-<ul>
-  <li>🌲 лес (forêt)</li>
-  <li>🚶 тропинка (sentier)</li>
-  <li>🌳 дерево (arbre)</li>
-  <li>💧 вода (eau)</li>
-  <li>🏠 дом (maison)</li>
-  <li>🍞 хлеб (pain)</li>
-</ul>
-<br>
+Vous avez appris du vocabulaire et des phrases en russe.<br><br>
 <em>« Изучение языка — это путешествие длиною в жизнь. »</em><br>
 (Apprendre une langue est un voyage qui dure toute une vie.)<br><br>
 📚 <strong>Phrases à retenir :</strong><br>
@@ -298,50 +265,36 @@ Vous avez appris du vocabulaire et des phrases en russe :<br>
   },
 };
 
-// ===== ÉTAT DU JEU =====
-let etat = {
-  sceneCourante: 'debut',
-  score: 0,
-  historique: [],
-  motsAppris: [],
-};
+// ===== ÉTAT =====
+let etat = { sceneCourante: 'debut', score: 0, historique: [], motsAppris: [] };
 
-// ===== INITIALISATION =====
-export function initAventure() {
+// ===== INIT =====
+function initAventure() {
   try {
     const saved = localStorage.getItem('aventureRusse');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      etat = { ...etat, ...parsed };
-    }
-  } catch (e) { /* ignore */ }
-
+    if (saved) { const p = JSON.parse(saved); etat = { ...etat, ...p }; }
+  } catch (e) {}
   if (!SCENES[etat.sceneCourante]) etat.sceneCourante = 'debut';
   afficherScene(etat.sceneCourante);
 }
 
 // ===== AFFICHAGE =====
-export function afficherScene(sceneId) {
+function afficherScene(sceneId) {
   const scene = SCENES[sceneId];
   if (!scene) return;
-
   etat.sceneCourante = sceneId;
   etat.historique.push(sceneId);
   sauvegarder();
 
-  // Titre
   const titleEl = document.getElementById('sceneTitle');
   if (titleEl) titleEl.textContent = scene.title;
 
-  // Image
   const imageEl = document.getElementById('sceneImage');
   if (imageEl) imageEl.textContent = scene.image;
 
-  // Description
   const descEl = document.getElementById('sceneDescription');
   if (descEl) descEl.innerHTML = scene.description;
 
-  // Règles (première scène uniquement)
   const reglesEl = document.getElementById('sceneRegles');
   if (reglesEl) {
     if (scene.regles) {
@@ -353,7 +306,6 @@ export function afficherScene(sceneId) {
     }
   }
 
-  // Vocabulaire
   const vocabEl = document.getElementById('vocabList');
   if (vocabEl) {
     vocabEl.innerHTML = '';
@@ -364,12 +316,8 @@ export function afficherScene(sceneId) {
           etat.score += 5;
         }
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><strong>${v.ru}</strong></td>
-          <td>${v.fr}</td>
-          <td><em>[${v.pron}]</em></td>
-          <td><button class="btn btn-small btn-outline" onclick="window.pratiquerMot('${v.ru}')">🎤</button></td>
-        `;
+        tr.innerHTML = `<td><strong>${v.ru}</strong></td><td>${v.fr}</td><td><em>[${v.pron}]</em></td>
+          <td><button class="btn btn-small btn-outline" onclick="window.pratiquerMot('${v.ru}')">🎤</button></td>`;
         vocabEl.appendChild(tr);
       });
     } else {
@@ -378,23 +326,16 @@ export function afficherScene(sceneId) {
     mettreAJourScore();
   }
 
-  // Phrase utile
   const phraseEl = document.getElementById('phraseUtile');
   if (phraseEl) {
     if (scene.phrase) {
-      phraseEl.innerHTML = `
-        <strong>${scene.phrase.ru}</strong><br>
-        <em>${scene.phrase.fr}</em><br>
+      phraseEl.innerHTML = `<strong>${scene.phrase.ru}</strong><br><em>${scene.phrase.fr}</em><br>
         <small>[${scene.phrase.pron}]</small>
-        <button class="btn btn-small btn-outline" onclick="window.pratiquerMot('${scene.phrase.ru}')" style="margin-left:8px;">🎤</button>
-      `;
+        <button class="btn btn-small btn-outline" onclick="window.pratiquerMot('${scene.phrase.ru}')" style="margin-left:8px;">🎤</button>`;
       phraseEl.style.display = 'block';
-    } else {
-      phraseEl.style.display = 'none';
-    }
+    } else { phraseEl.style.display = 'none'; }
   }
 
-  // Choix
   const choicesEl = document.getElementById('sceneChoices');
   if (choicesEl) {
     choicesEl.innerHTML = '';
@@ -407,155 +348,102 @@ export function afficherScene(sceneId) {
     });
   }
 
-  // Progression
   const progEl = document.getElementById('sceneProgres');
   if (progEl) {
-    const total = Object.keys(SCENES).length;
-    const current = etat.historique.filter(s => s === sceneId).length;
-    progEl.textContent = `${Object.keys(SCENES).indexOf(sceneId) + 1}/${total}`;
+    progEl.textContent = `${Object.keys(SCENES).indexOf(sceneId) + 1}/${Object.keys(SCENES).length}`;
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ===== CHOIX =====
-export function faireChoix(choix) {
+function faireChoix(choix) {
   if (!choix || !choix.next) return;
   etat.score += 2;
   sauvegarder();
-
   switch (choix.next) {
-    case '__restart__':
-      restartAventure();
-      return;
-    case '__prononciation__':
-      window.location.href = '/prononciation.html';
-      return;
-    case '__memory__':
-      window.location.href = '/memory-match.html';
-      return;
-    case '__home__':
-      window.location.href = '/';
-      return;
-    default:
-      afficherScene(choix.next);
+    case '__restart__': restartAventure(); return;
+    case '__prononciation__': window.location.href = 'prononciation.html'; return;
+    case '__memory__': window.location.href = 'memory-match.html'; return;
+    case '__home__': window.location.href = 'index.html'; return;
+    default: afficherScene(choix.next);
   }
 }
 
-// ===== PRATIQUER UN MOT =====
-export function pratiquerMot(mot) {
+// ===== MICRO =====
+function pratiquerMot(mot) {
   if (!mot) return;
   const resultatEl = document.getElementById('micResult');
   if (!resultatEl) return;
-
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
     resultatEl.textContent = '❌ Utilisez Chrome ou Edge pour la reconnaissance vocale.';
     resultatEl.className = 'mic-result error';
     return;
   }
-
   resultatEl.textContent = `🎤 Dites : "${mot}"`;
   resultatEl.className = 'mic-result listening';
-
-  const recognition = new SpeechRecognition();
+  const recognition = new SR();
   recognition.lang = 'ru-RU';
   recognition.continuous = false;
   recognition.interimResults = false;
-
   recognition.onresult = (event) => {
     const dit = event.results[0][0].transcript.toLowerCase();
     const attendu = mot.toLowerCase();
-    const correspond = dit.includes(attendu) || attendu.includes(dit) ||
-      levenshtein(dit, attendu) <= Math.floor(attendu.length / 3);
-
+    const correspond = dit.includes(attendu) || attendu.includes(dit);
     if (correspond) {
       resultatEl.textContent = `✅ Parfait ! « ${mot} » ✓ (+10 points)`;
       resultatEl.className = 'mic-result success';
       etat.score += 10;
       jouerSon(true);
     } else {
-      resultatEl.textContent = `❌ Vous avez dit : « ${dit} ». Essayez : « ${mot} » [${trouverPrononciation(mot)}]`;
+      resultatEl.textContent = `❌ Vous avez dit : « ${dit} ». Essayez : « ${mot} »`;
       resultatEl.className = 'mic-result error';
       jouerSon(false);
     }
     mettreAJourScore();
     sauvegarder();
   };
-
   recognition.onerror = (event) => {
-    const msgs = {
-      'no-speech': '⏰ Aucun discours détecté. Réessayez.',
-      'not-allowed': '🚫 Microphone non autorisé.',
-      'audio-capture': '🎙️ Microphone introuvable.',
-    };
+    const msgs = { 'no-speech': '⏰ Aucun discours détecté.', 'not-allowed': '🚫 Micro non autorisé.', 'audio-capture': '🎙️ Micro introuvable.' };
     resultatEl.textContent = msgs[event.error] || `❌ Erreur : ${event.error}`;
     resultatEl.className = 'mic-result error';
   };
-
   try { recognition.start(); } catch (e) {
     resultatEl.textContent = '❌ Erreur de démarrage.';
     resultatEl.className = 'mic-result error';
   }
 }
 
-function trouverPrononciation(mot) {
-  for (const scene of Object.values(SCENES)) {
-    for (const v of (scene.vocabulary || [])) {
-      if (v.ru === mot) return v.pron;
-    }
-    if (scene.phrase && scene.phrase.ru === mot) return scene.phrase.pron;
-  }
-  return '';
-}
-
-// ===== RECOMMENCER =====
-export function restartAventure() {
+// ===== RESTART =====
+function restartAventure() {
   if (!confirm('🔄 Recommencer l\'aventure ? Votre progression sera réinitialisée.')) return;
   etat = { sceneCourante: 'debut', score: 0, historique: [], motsAppris: [] };
   sauvegarder();
   afficherScene('debut');
 }
 
-// ===== SAUVEGARDE =====
-function sauvegarder() {
-  try { localStorage.setItem('aventureRusse', JSON.stringify(etat)); } catch (e) {}
-}
-
-// ===== SCORE =====
+// ===== UTILITAIRES =====
+function sauvegarder() { try { localStorage.setItem('aventureRusse', JSON.stringify(etat)); } catch (e) {} }
 function mettreAJourScore() {
-  const scoreEl = document.getElementById('score');
-  const motsEl = document.getElementById('motsAppris');
-  if (scoreEl) scoreEl.textContent = etat.score;
-  if (motsEl) motsEl.textContent = etat.motsAppris.length;
+  const s = document.getElementById('score'); const m = document.getElementById('motsAppris');
+  if (s) s.textContent = etat.score; if (m) m.textContent = etat.motsAppris.length;
 }
-
-// ===== SONS =====
 function jouerSon(correct) {
-  try {
-    const a = new Audio(correct ? '/assets/audio/correct.mp3' : '/assets/audio/incorrect.mp3');
-    a.volume = 0.3;
-    a.play().catch(() => {});
-  } catch (e) {}
+  try { const a = new Audio(correct ? 'assets/audio/correct.mp3' : 'assets/audio/incorrect.mp3'); a.volume = 0.3; a.play().catch(() => {}); } catch (e) {}
 }
 
-// ===== DISTANCE LEVENSHTEIN =====
-function levenshtein(a, b) {
-  const m = [];
-  for (let i = 0; i <= b.length; i++) m[i] = [i];
-  for (let j = 0; j <= a.length; j++) m[0][j] = j;
-  for (let i = 1; i <= b.length; i++)
-    for (let j = 1; j <= a.length; j++)
-      m[i][j] = b[i-1] === a[j-1] ? m[i-1][j-1] : Math.min(m[i-1][j-1] + 1, m[i][j-1] + 1, m[i-1][j] + 1);
-  return m[b.length][a.length];
-}
-
-// ===== EXPORTS =====
-export { SCENES, etat, jouerSon };
-
-// ===== WINDOW =====
+// ===== WINDOW (pour les attributs onclick) =====
+window.SCENES = SCENES;
 window.initAventure = initAventure;
 window.afficherScene = afficherScene;
 window.faireChoix = faireChoix;
 window.pratiquerMot = pratiquerMot;
 window.restartAventure = restartAventure;
+window.jouerSon = jouerSon;
+window.etat = etat;
+
+// ===== EXPORT POUR NODE.JS (tests) =====
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { SCENES, etat, initAventure, afficherScene, faireChoix, pratiquerMot, restartAventure, jouerSon };
+}

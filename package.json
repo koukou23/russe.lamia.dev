@@ -1,15 +1,14 @@
 {
   "name": "russe.lamia.dev",
   "version": "1.0.0",
-  "description": "Plateforme interactive pour apprendre le russe : reconnaissance vocale, jeu de mémoire, notifications push",
+  "description": "Plateforme interactive pour apprendre le russe : aventure textuelle, reconnaissance vocale, jeu de mémoire",
   "private": true,
-  "type": "module",
   "scripts": {
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --detectOpenHandles --no-cache",
-    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "test": "jest --detectOpenHandles --no-cache",
+    "test:watch": "jest --watch",
     "start": "npx serve . -p 3000"
   },
-  "keywords": ["russe", "apprentissage", "vocale", "mémoire", "jeu"],
+  "keywords": ["russe", "apprentissage", "aventure", "vocale", "mémoire"],
   "license": "MIT",
   "devDependencies": {
     "jest": "^29.7.0",
@@ -17,7 +16,6 @@
   },
   "jest": {
     "testEnvironment": "jsdom",
-    "transform": {},
-    "moduleNameMapper": {}
+    "transform": {}
   }
 }
