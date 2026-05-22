@@ -1,212 +1,298 @@
 'use strict';
 
 /**
- * 🎮 AVENTURE TEXTUELLE INTERACTIVE — Russe
- * Moteur de jeu avec scènes, choix, vocabulaire et reconnaissance vocale
+ * 📖 AVENTURE TEXTUELLE EN RUSSE
+ * Scènes originales du concept : forêt mystérieuse, choix, vocabulaire
  */
 
-// ===== DÉFINITION DES SCÈNES =====
+// ===== SCÈNES =====
 const SCENES = {
-  // ========== SCÈNE 1 : FORÊT ==========
-  foret: {
-    id: 'foret',
-    title: '🌲 Лес — La Forêt Mystérieuse',
+  // ========== DÉBUT : FORÊT MYSTÉRIEUSE ==========
+  debut: {
+    id: 'debut',
+    title: '🌲 Commencer l\'Aventure',
     image: '🌲🌳🌲',
-    description: `Vous vous réveillez dans une <strong>forêt</strong> sombre et mystérieuse.
-Le soleil filtre à peine à travers les immenses <strong>arbres</strong>.
-Vous voyez un <strong>sentier</strong> qui s'enfonce dans les bois.
-
+    description: `Bienvenue dans cette <strong>aventure textuelle interactive en russe</strong> !<br><br>
+Vous allez explorer un monde fascinant tout en apprenant la langue russe.<br><br>
+<em>« Vous vous réveillez dans une <strong>forêt</strong> mystérieuse. »</em><br><br>
 Que faites-vous ?`,
+    regles: [
+      '📖 Lisez attentivement chaque scène.',
+      '🎯 Choisissez une option parmi celles proposées.',
+      '📚 Apprenez de nouveaux mots et phrases en russe.',
+      '🎤 Utilisez le micro pour pratiquer votre prononciation.',
+      '🎉 Amusez-vous bien !',
+    ],
     vocabulary: [
       { ru: 'лес', fr: 'forêt', pron: 'liès' },
-      { ru: 'дерево', fr: 'arbre', pron: 'diériéva' },
-      { ru: 'тропинка', fr: 'sentier', pron: 'trapinka' },
+      { ru: 'приключение', fr: 'aventure', pron: 'priklioutchenié' },
     ],
     phrase: { ru: 'Я потерялся', fr: 'Je suis perdu', pron: 'Ya patiéryalsia' },
     choices: [
-      { id: 'suivre', text: '🚶 Идти по тропинке', fr: 'Suivre le sentier', next: 'riviere' },
-      { id: 'examiner', text: '🔍 Осмотреть дерево', fr: 'Examiner l\'arbre', next: 'symboles' },
-      { id: 'appeler', text: '📢 Позвать на помощь', fr: 'Appeler à l\'aide', next: 'etranger' },
+      { id: 'explorer', text: '🔍 Explorer les environs', fr: 'Explorer les environs', next: 'scene1' },
+      { id: 'abri', text: '🏠 Chercher un abri', fr: 'Chercher un abri', next: 'grotte' },
+      { id: 'aide', text: '📢 Appeler à l\'aide', fr: 'Appeler à l\'aide', next: 'etranger' },
     ],
   },
 
-  // ========== SCÈNE 2A : RIVIÈRE ==========
+  // ========== SCÈNE 1 : FORÊT MYSTÉRIEUSE ==========
+  scene1: {
+    id: 'scene1',
+    title: '🌲 Scène 1 : La Forêt Mystérieuse',
+    image: '🌲🌳🍃',
+    description: `Vous êtes entouré d'<strong>arbres</strong> immenses.<br>
+Le soleil se couche, et une brise fraîche souffle.<br><br>
+Un <strong>sentier</strong> s'enfonce dans les bois sombres.<br><br>
+Que faites-vous ?`,
+    vocabulary: [
+      { ru: 'лес', fr: 'forêt', pron: 'liès' },
+      { ru: 'тропинка', fr: 'sentier', pron: 'trapinka' },
+      { ru: 'дерево', fr: 'arbre', pron: 'diériéva' },
+    ],
+    phrase: { ru: 'Где я?', fr: 'Où suis-je ?', pron: 'Gdié ya?' },
+    choices: [
+      { id: 'sentier', text: '🚶 Suivre le sentier', fr: 'Suivre le sentier', next: 'clairiere' },
+      { id: 'arbres', text: '🔍 Examiner les arbres', fr: 'Examiner les arbres', next: 'symboles' },
+      { id: 'retour', text: '🔙 Retourner sur vos pas', fr: 'Retourner sur vos pas', next: 'debut' },
+    ],
+  },
+
+  // ========== CLAIRIÈRE ==========
+  clairiere: {
+    id: 'clairiere',
+    title: '🌿 La Clairière',
+    image: '🌿🌸🌞',
+    description: `Vous suivez le <strong>sentier</strong> et débouchez sur une magnifique <strong>clairière</strong>.<br>
+Des fleurs sauvages bordent un petit <strong>ruisseau</strong>.<br>
+Au loin, vous voyez une cabane.<br><br>
+Que faites-vous ?`,
+    vocabulary: [
+      { ru: 'поляна', fr: 'clairière', pron: 'palyana' },
+      { ru: 'ручей', fr: 'ruisseau', pron: 'routcheï' },
+      { ru: 'цветы', fr: 'fleurs', pron: 'tsviéty' },
+    ],
+    phrase: { ru: 'Как красиво!', fr: 'Comme c\'est beau !', pron: 'Kak krasiva!' },
+    choices: [
+      { id: 'cabane', text: '🏚️ Aller à la cabane', fr: 'Aller à la cabane', next: 'cabane' },
+      { id: 'eau', text: '💧 Boire de l\'eau', fr: 'Boire de l\'eau', next: 'riviere' },
+      { id: 'fleurs', text: '🌸 Cueillir des fleurs', fr: 'Cueillir des fleurs', next: 'village' },
+    ],
+  },
+
+  // ========== GROTTE (abri) ==========
+  grotte: {
+    id: 'grotte',
+    title: '🕳️ La Grotte',
+    image: '🕳️🔥🪨',
+    description: `Vous cherchez un <strong>abri</strong> et trouvez une petite <strong>grotte</strong>.<br>
+Elle est sombre mais semble sûre.<br>
+Vous entendez un bruit étrange au fond...<br><br>
+Que faites-vous ?`,
+    vocabulary: [
+      { ru: 'пещера', fr: 'grotte', pron: 'pichchéra' },
+      { ru: 'огонь', fr: 'feu', pron: 'agon' },
+      { ru: 'темнота', fr: 'obscurité', pron: 'timnata' },
+    ],
+    phrase: { ru: 'Помогите!', fr: 'Aidez-moi !', pron: 'Pamaguite!' },
+    choices: [
+      { id: 'entrer', text: '🚪 Entrer dans la grotte', fr: 'Entrer dans la grotte', next: 'tresor' },
+      { id: 'feu', text: '🔥 Allumer un feu', fr: 'Allumer un feu', next: 'cabane' },
+      { id: 'partir', text: '🚶 Chercher ailleurs', fr: 'Chercher ailleurs', next: 'scene1' },
+    ],
+  },
+
+  // ========== ÉTRANGER (appel à l'aide) ==========
+  etranger: {
+    id: 'etranger',
+    title: '👤 L\'Étranger',
+    image: '👤🤝🌲',
+    description: `Vous <strong>appelez à l'aide</strong>.<br>
+Un <strong>étranger</strong> apparaît entre les arbres.<br>
+Il vous sourit et vous dit :<br>
+<em>— Здравствуйте! Вам нужна помощь?</em><br>
+(Bonjour ! Avez-vous besoin d'aide ?)<br><br>
+Que faites-vous ?`,
+    vocabulary: [
+      { ru: 'помощь', fr: 'aide', pron: 'pomach' },
+      { ru: 'друг', fr: 'ami', pron: 'droug' },
+      { ru: 'спасибо', fr: 'merci', pron: 'spasiba' },
+    ],
+    phrase: { ru: 'Помогите, пожалуйста!', fr: 'Aidez-moi, s\'il vous plaît !', pron: 'Pamaguite, pajalousta!' },
+    choices: [
+      { id: 'saluer', text: '👋 Le saluer', fr: 'Le saluer', next: 'village' },
+      { id: 'chemin', text: '🗺️ Demander le chemin', fr: 'Demander le chemin', next: 'clairiere' },
+      { id: 'merci', text: '🙏 Le remercier', fr: 'Le remercier', next: 'village' },
+    ],
+  },
+
+  // ========== RIVIÈRE ==========
   riviere: {
     id: 'riviere',
-    title: '🏞️ Река — La Rivière',
+    title: '🏞️ La Rivière',
     image: '🏞️🌊🌉',
-    description: `Vous suivez le sentier et arrivez devant une large <strong>rivière</strong>.
-L'<strong>eau</strong> scintille sous les rayons du soleil.
-Vous voyez un vieux <strong>pont</strong> en bois qui semble fragile.
-
-Comment traversez-vous ?`,
+    description: `Vous arrivez au bord d'une large <strong>rivière</strong>.<br>
+L'<strong>eau</strong> est claire et fraîche.<br>
+Un vieux <strong>pont</strong> en bois traverse la rivière.<br><br>
+Que faites-vous ?`,
     vocabulary: [
       { ru: 'река', fr: 'rivière', pron: 'rieka' },
       { ru: 'вода', fr: 'eau', pron: 'vada' },
       { ru: 'мост', fr: 'pont', pron: 'most' },
     ],
-    phrase: { ru: 'Где мост?', fr: 'Où est le pont ?', pron: 'Gdié most?' },
+    phrase: { ru: 'Можно перейти?', fr: 'Puis-je traverser ?', pron: 'Mojna périïti?' },
     choices: [
-      { id: 'pont', text: '🌉 Перейти мост', fr: 'Traverser le pont', next: 'village' },
-      { id: 'rives', text: '🚶 Идти вдоль реки', fr: 'Suivre la rivière', next: 'cabane' },
-      { id: 'rafteau', text: '🪵 Построить плот', fr: 'Construire un radeau', next: 'naufrage' },
+      { id: 'pont', text: '🌉 Traverser le pont', fr: 'Traverser le pont', next: 'village' },
+      { id: 'nager', text: '🏊 Se baigner', fr: 'Se baigner', next: 'naufrage' },
+      { id: 'rives', text: '🚶 Longer la rivière', fr: 'Longer la rivière', next: 'cabane' },
     ],
   },
 
-  // ========== SCÈNE 2B : SYMBOLES ==========
+  // ========== SYMBOLES ==========
   symboles: {
     id: 'symboles',
-    title: '🔮 Символы — Les Symboles Mystérieux',
+    title: '🔮 Les Symboles Mystérieux',
     image: '🔮🌳✨',
-    description: `Vous examinez l'<strong>arbre</strong> et découvrez d'étranges <strong>symboles</strong> gravés dans l'écorce.
-Ils semblent former un message ancien.
-C'est un grand <strong>mystère</strong>...
-
+    description: `Vous examinez les <strong>arbres</strong> et découvrez d'étranges <strong>symboles</strong> gravés dans l'écorce.<br>
+Ils semblent former un message ancien.<br>
+C'est un grand <strong>mystère</strong>...<br><br>
 Que faites-vous ?`,
     vocabulary: [
       { ru: 'символ', fr: 'symbole', pron: 'simval' },
       { ru: 'тайна', fr: 'mystère', pron: 'taïna' },
-      { ru: 'дерево', fr: 'arbre', pron: 'diériéva' },
+      { ru: 'древний', fr: 'ancien', pron: 'driévniy' },
     ],
     phrase: { ru: 'Что это значит?', fr: 'Qu\'est-ce que ça signifie ?', pron: 'Chto éta znatchit?' },
     choices: [
-      { id: 'etudier', text: '📖 Изучить символы', fr: 'Étudier les symboles', next: 'tresor' },
-      { id: 'continuer', text: '🚶 Продолжить путь', fr: 'Continuer le chemin', next: 'riviere' },
-      { id: 'dessiner', text: '✏️ Скопировать символы', fr: 'Copier les symboles', next: 'village' },
+      { id: 'etudier', text: '📖 Étudier les symboles', fr: 'Étudier les symboles', next: 'tresor' },
+      { id: 'copier', text: '✏️ Copier les symboles', fr: 'Copier les symboles', next: 'village' },
+      { id: 'ignorer', text: '🚶 Ignorer et continuer', fr: 'Ignorer et continuer', next: 'clairiere' },
     ],
   },
 
-  // ========== SCÈNE 2C : ÉTRANGER ==========
-  etranger: {
-    id: 'etranger',
-    title: '👤 Незнакомец — L\'Étranger',
-    image: '👤🌲🤝',
-    description: `Vous appelez à l'<strong>aide</strong>.
-Un <strong>homme</strong> apparaît entre les arbres.
-Il a l'air amical et vous <strong>sourit</strong>.
-
-— Здравствуйте ! Avez-vous besoin d'aide ? dit-il.`,
+  // ========== CABANE ==========
+  cabane: {
+    id: 'cabane',
+    title: '🏚️ La Cabane',
+    image: '🏚️🔥🍵',
+    description: `Vous découvrez une charmante petite <strong>cabane</strong> en bois.<br>
+De la lumière filtre à travers la fenêtre.<br>
+Un vieux <strong>sage</strong> vous invite à entrer.<br>
+<em>— Заходи, отдохни! (Entre, repose-toi !)</em><br><br>
+Que faites-vous ?`,
     vocabulary: [
-      { ru: 'помощь', fr: 'aide', pron: 'pomach' },
-      { ru: 'человек', fr: 'homme/personne', pron: 'tchélaviék' },
-      { ru: 'друг', fr: 'ami', pron: 'droug' },
+      { ru: 'избушка', fr: 'cabane', pron: 'izbouchka' },
+      { ru: 'мудрец', fr: 'sage', pron: 'moudrièts' },
+      { ru: 'чай', fr: 'thé', pron: 'tchaï' },
     ],
-    phrase: { ru: 'Помогите, пожалуйста!', fr: 'Aidez-moi, s\'il vous plaît !', pron: 'Pamaguite, pajalousta!' },
+    phrase: { ru: 'Спасибо за чай!', fr: 'Merci pour le thé !', pron: 'Spasiba za tchaï!' },
     choices: [
-      { id: 'saluer', text: '👋 Поздороваться', fr: 'Le saluer', next: 'village' },
-      { id: 'demander', text: '🗺️ Спросить дорогу', fr: 'Demander le chemin', next: 'riviere' },
-      { id: 'mercier', text: '🙏 Поблагодарить', fr: 'Le remercier', next: 'village' },
+      { id: 'entrer', text: '🚪 Entrer dans la cabane', fr: 'Entrer dans la cabane', next: 'final_reussi' },
+      { id: 'rester', text: '🪵 Se reposer au coin du feu', fr: 'Se reposer au coin du feu', next: 'final_reussi' },
+      { id: 'demander', text: '🗺️ Demander la route', fr: 'Demander la route', next: 'village' },
     ],
   },
 
-  // ========== SCÈNE 3A : VILLAGE ==========
+  // ========== TRÉSOR ==========
+  tresor: {
+    id: 'tresor',
+    title: '💎 Le Trésor Caché',
+    image: '💎🌟💰',
+    description: `En étudiant attentivement les <strong>symboles</strong>, vous comprenez leur signification.<br>
+Ils indiquent l'emplacement d'un <strong>trésor</strong> caché !<br>
+Vous creusez sous le grand chêne et trouvez un coffre rempli d'<strong>or</strong> !<br><br>
+Félicitations ! ⭐<br><br>
+Que faites-vous ?`,
+    vocabulary: [
+      { ru: 'клад', fr: 'trésor', pron: 'klat' },
+      { ru: 'золото', fr: 'or', pron: 'zolata' },
+      { ru: 'богатство', fr: 'richesse', pron: 'bagatstvo' },
+    ],
+    phrase: { ru: 'Я нашёл клад!', fr: 'J\'ai trouvé un trésor !', pron: 'Ya nachol klat!' },
+    choices: [
+      { id: 'prendre', text: '💰 Prendre le trésor', fr: 'Prendre le trésor', next: 'final_reussi' },
+      { id: 'village_t', text: '🏘️ Aller au village', fr: 'Aller au village', next: 'village' },
+      { id: 'cacher', text: '🕵️ Le cacher et explorer', fr: 'Le cacher et explorer', next: 'cabane' },
+    ],
+  },
+
+  // ========== NAUFRAGE ==========
+  naufrage: {
+    id: 'naufrage',
+    title: '🌊 Le Naufrage',
+    image: '🌊😰🆘',
+    description: `Vous tentez de traverser la <strong>rivière</strong> à la nage.<br>
+Le courant est trop fort et vous êtes emporté !<br>
+Heureusement, un <strong>pêcheur</strong> vous repêche et vous sauve.<br>
+<em>— Всё в порядке? (Tout va bien ?)</em><br><br>
+Que faites-vous ?`,
+    vocabulary: [
+      { ru: 'рыбак', fr: 'pêcheur', pron: 'rybak' },
+      { ru: 'спасение', fr: 'sauvetage', pron: 'spassiénié' },
+      { ru: 'река', fr: 'rivière', pron: 'rieka' },
+    ],
+    phrase: { ru: 'Спасибо за помощь!', fr: 'Merci pour l\'aide !', pron: 'Spasiba za pomach!' },
+    choices: [
+      { id: 'remercier', text: '🙏 Remercier le pêcheur', fr: 'Remercier le pêcheur', next: 'village' },
+      { id: 'secher', text: '🔥 Se sécher près du feu', fr: 'Se sécher près du feu', next: 'cabane' },
+    ],
+  },
+
+  // ========== VILLAGE ==========
   village: {
     id: 'village',
-    title: '🏘️ Деревня — Le Village',
+    title: '🏘️ Le Village',
     image: '🏘️🏠🍞',
-    description: `Vous arrivez dans un charmant petit <strong>village</strong>.
-Les <strong>maisons</strong> sont colorées et les <strong>gens</strong> sont accueillants.
-Une délicieuse odeur de <strong>pain</strong> provient d'une boulangerie.
-
-— Добро пожаловать ! Bienvenue ! vous lance une femme souriante.`,
+    description: `Vous arrivez dans un charmant <strong>village</strong> russe.<br>
+Les <strong>maisons</strong> en bois sont colorées et décorées.<br>
+Les <strong>gens</strong> sont accueillants et souriants.<br>
+Une délicieuse odeur de <strong>pain</strong> chaud emplit l'air.<br>
+<em>— Добро пожаловать! (Bienvenue !)</em><br><br>
+Que faites-vous ?`,
     vocabulary: [
       { ru: 'деревня', fr: 'village', pron: 'dieriévnia' },
       { ru: 'дом', fr: 'maison', pron: 'dom' },
       { ru: 'хлеб', fr: 'pain', pron: 'khlièb' },
     ],
-    phrase: { ru: 'Добро пожаловать', fr: 'Bienvenue', pron: 'Dabro pajalavat' },
+    phrase: { ru: 'Добро пожаловать!', fr: 'Bienvenue !', pron: 'Dabro pajalavat!' },
     choices: [
-      { id: 'marcher', text: '🏪 Пойти на рынок', fr: 'Aller au marché', next: 'marche' },
-      { id: 'manger', text: '🍞 Попробовать хлеб', fr: 'Goûter le pain', next: 'final_reussi' },
-      { id: 'parler', text: '💬 Поговорить с людьми', fr: 'Parler aux gens', next: 'final_reussi' },
+      { id: 'manger', text: '🍞 Goûter le pain russe', fr: 'Goûter le pain russe', next: 'final_reussi' },
+      { id: 'parler', text: '💬 Parler avec les habitants', fr: 'Parler avec les habitants', next: 'final_reussi' },
+      { id: 'explorer', text: '🏪 Explorer le marché', fr: 'Explorer le marché', next: 'final_reussi' },
     ],
   },
 
-  // ========== SCÈNE 3B : CABANE ==========
-  cabane: {
-    id: 'cabane',
-    title: '🏚️ Избушка — La Cabane',
-    image: '🏚️🌲🔥',
-    description: `Vous longez la rivière et découvrez une petite <strong>cabane</strong> isolée.
-De la <strong>fumée</strong> s'élève de la cheminée.
-Un vieux <strong>sage</strong> vit ici.
-
-Il vous invite à entrer et à vous réchauffer près du feu.`,
-    vocabulary: [
-      { ru: 'избушка', fr: 'cabane', pron: 'izbouchka' },
-      { ru: 'огонь', fr: 'feu', pron: 'agon' },
-      { ru: 'мудрец', fr: 'sage', pron: 'moudrièts' },
-    ],
-    phrase: { ru: 'Как вас зовут?', fr: 'Comment vous appelez-vous ?', pron: 'Kak vas zavout?' },
-    choices: [
-      { id: 'entrer', text: '🚪 Войти в избушку', fr: 'Entrer dans la cabane', next: 'final_reussi' },
-      { id: 'rester', text: '🪵 Сидеть у огня', fr: 'Rester près du feu', next: 'final_reussi' },
-      { id: 'partir', text: '🗺️ Спросить дорогу', fr: 'Demander la route', next: 'village' },
-    ],
-  },
-
-  // ========== SCÈNE 3C : TRÉSOR ==========
-  tresor: {
-    id: 'tresor',
-    title: '💎 Клад — Le Trésor Caché',
-    image: '💎🗺️🌟',
-    description: `En étudiant les <strong>symboles</strong>, vous comprenez qu'ils indiquent un <strong>trésor</strong> caché !
-Vous suivez les indications et découvrez un coffre ancien rempli de pièces d'or et de pierres précieuses.
-
-Félicitations ! Vous avez trouvé un véritable trésor ! ⭐`,
-    vocabulary: [
-      { ru: 'клад', fr: 'trésor', pron: 'klat' },
-      { ru: 'золото', fr: 'or', pron: 'zolata' },
-      { ru: 'сокровище', fr: 'trésor/richesses', pron: 'sakrovitchié' },
-    ],
-    phrase: { ru: 'Я нашёл клад!', fr: 'J\'ai trouvé un trésor !', pron: 'Ya nachol klat!' },
-    choices: [
-      { id: 'prendre', text: '💰 Взять сокровище', fr: 'Prendre le trésor', next: 'final_reussi' },
-      { id: 'village_tresor', text: '🏘️ Пойти в деревню', fr: 'Aller au village', next: 'village' },
-    ],
-  },
-
-  // ========== SCÈNE NAUFRAGE ==========
-  naufrage: {
-    id: 'naufrage',
-    title: '🌊 Кораблекрушение — Le Naufrage',
-    image: '🌊😰🆘',
-    description: `Votre radeau de fortune se brise au milieu de la rivière !
-Vous êtes emporté par le courant...
-Heureusement, vous êtes sauvé par un pêcheur qui vous ramène sur la rive.
-
-Vous êtes trempé mais sain et sauf. Le pêcheur vous offre un abri.`,
-    vocabulary: [
-      { ru: 'река', fr: 'rivière', pron: 'rieka' },
-      { ru: 'рыбак', fr: 'pêcheur', pron: 'rybak' },
-      { ru: 'спасение', fr: 'sauvetage', pron: 'spassiénié' },
-    ],
-    phrase: { ru: 'Спасибо за помощь!', fr: 'Merci pour l\'aide !', pron: 'Spasiba za pomach!' },
-    choices: [
-      { id: 'remercier', text: '🙏 Поблагодарить рыбака', fr: 'Remercier le pêcheur', next: 'village' },
-      { id: 'secher', text: '🔥 Обогреться у костра', fr: 'Se réchauffer au feu', next: 'cabane' },
-    ],
-  },
-
-  // ========== SCÈNE FINALE : RÉUSSI ==========
+  // ========== FINALE : RÉUSSI ==========
   final_reussi: {
     id: 'final_reussi',
-    title: '🎉 Конец — Fin de l\'Aventure',
-    image: '🎉🌟🏆',
-    description: `🌟 <strong>FÉLICITATIONS !</strong> 🌟
-
-Vous avez réussi votre aventure en russe !
-Vous avez découvert que la langue russe est pleine de beauté et de mystères.
-
-<em>« Изучение языка — это путешествие длиною в жизнь. »
-(Apprendre une langue est un voyage qui dure toute une vie.)</em>
-
-Merci d'avoir joué ! Практикуйтесь каждый день !`,
+    title: '🎉 Félicitations !',
+    image: '🎉🌟🏆🇷🇺',
+    description: `🌟 <strong>FÉLICITATIONS !</strong> 🌟<br><br>
+Vous avez réussi votre <strong>aventure en russe</strong> !<br><br>
+Vous avez appris du vocabulaire et des phrases en russe :<br>
+<ul>
+  <li>🌲 лес (forêt)</li>
+  <li>🚶 тропинка (sentier)</li>
+  <li>🌳 дерево (arbre)</li>
+  <li>💧 вода (eau)</li>
+  <li>🏠 дом (maison)</li>
+  <li>🍞 хлеб (pain)</li>
+</ul>
+<br>
+<em>« Изучение языка — это путешествие длиною в жизнь. »</em><br>
+(Apprendre une langue est un voyage qui dure toute une vie.)<br><br>
+📚 <strong>Phrases à retenir :</strong><br>
+• Где я? — Où suis-je ?<br>
+• Я потерялся — Je suis perdu<br>
+• Помогите! — Aidez-moi !<br>
+• Спасибо — Merci<br><br>
+Практикуйтесь каждый день ! 🎯`,
     vocabulary: [],
     phrase: null,
     isFinal: true,
     choices: [
       { id: 'replay', text: '🔄 Recommencer l\'aventure', fr: 'Recommencer l\'aventure', next: '__restart__' },
+      { id: 'prononciation', text: '🎤 Pratiquer la prononciation', fr: 'Pratiquer la prononciation', next: '__prononciation__' },
+      { id: 'memory', text: '🧠 Jouer au Memory', fr: 'Jouer au Memory', next: '__memory__' },
       { id: 'home', text: '🏠 Retour à l\'accueil', fr: 'Retour à l\'accueil', next: '__home__' },
     ],
   },
@@ -214,65 +300,69 @@ Merci d'avoir joué ! Практикуйтесь каждый день !`,
 
 // ===== ÉTAT DU JEU =====
 let etat = {
-  sceneCourante: 'foret',
+  sceneCourante: 'debut',
   score: 0,
   historique: [],
   motsAppris: [],
-  completed: false,
 };
 
 // ===== INITIALISATION =====
 export function initAventure() {
-  // Charger l'état depuis localStorage
   try {
-    const saved = localStorage.getItem('aventureState');
+    const saved = localStorage.getItem('aventureRusse');
     if (saved) {
       const parsed = JSON.parse(saved);
       etat = { ...etat, ...parsed };
     }
-  } catch (e) {
-    console.warn('Impossible de charger la sauvegarde:', e);
-  }
+  } catch (e) { /* ignore */ }
 
-  // Vérifier si la scène existe toujours
-  if (!SCENES[etat.sceneCourante]) {
-    etat.sceneCourante = 'foret';
-  }
-
+  if (!SCENES[etat.sceneCourante]) etat.sceneCourante = 'debut';
   afficherScene(etat.sceneCourante);
-  mettreAJourScore();
 }
 
-// ===== AFFICHAGE D'UNE SCÈNE =====
+// ===== AFFICHAGE =====
 export function afficherScene(sceneId) {
   const scene = SCENES[sceneId];
-  if (!scene) {
-    console.error('Scène introuvable:', sceneId);
-    return;
-  }
+  if (!scene) return;
 
   etat.sceneCourante = sceneId;
   etat.historique.push(sceneId);
-  sauvegarderEtat();
+  sauvegarder();
 
-  // Mettre à jour le titre
+  // Titre
   const titleEl = document.getElementById('sceneTitle');
   if (titleEl) titleEl.textContent = scene.title;
 
-  // Mettre à jour l'emoji/image
+  // Image
   const imageEl = document.getElementById('sceneImage');
   if (imageEl) imageEl.textContent = scene.image;
 
-  // Mettre à jour la description
+  // Description
   const descEl = document.getElementById('sceneDescription');
   if (descEl) descEl.innerHTML = scene.description;
 
-  // Mettre à jour le vocabulaire
+  // Règles (première scène uniquement)
+  const reglesEl = document.getElementById('sceneRegles');
+  if (reglesEl) {
+    if (scene.regles) {
+      reglesEl.innerHTML = '<h3>📋 Règles du Jeu</h3><ul>' +
+        scene.regles.map(r => `<li>${r}</li>`).join('') + '</ul>';
+      reglesEl.style.display = 'block';
+    } else {
+      reglesEl.style.display = 'none';
+    }
+  }
+
+  // Vocabulaire
   const vocabEl = document.getElementById('vocabList');
   if (vocabEl) {
     vocabEl.innerHTML = '';
     if (scene.vocabulary && scene.vocabulary.length > 0) {
       scene.vocabulary.forEach(v => {
+        if (!etat.motsAppris.find(m => m.ru === v.ru)) {
+          etat.motsAppris.push(v);
+          etat.score += 5;
+        }
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td><strong>${v.ru}</strong></td>
@@ -281,20 +371,14 @@ export function afficherScene(sceneId) {
           <td><button class="btn btn-small btn-outline" onclick="window.pratiquerMot('${v.ru}')">🎤</button></td>
         `;
         vocabEl.appendChild(tr);
-
-        // Ajouter aux mots appris
-        if (!etat.motsAppris.find(m => m.ru === v.ru)) {
-          etat.motsAppris.push(v);
-          etat.score += 5;
-        }
       });
     } else {
-      vocabEl.innerHTML = '<tr><td colspan="4" style="text-align:center;">Tous les mots appris ! 🎉</td></tr>';
+      vocabEl.innerHTML = '<tr><td colspan="4" class="text-center">📚 Tous les mots appris !</td></tr>';
     }
     mettreAJourScore();
   }
 
-  // Afficher la phrase utile
+  // Phrase utile
   const phraseEl = document.getElementById('phraseUtile');
   if (phraseEl) {
     if (scene.phrase) {
@@ -310,54 +394,63 @@ export function afficherScene(sceneId) {
     }
   }
 
-  // Afficher les choix
+  // Choix
   const choicesEl = document.getElementById('sceneChoices');
   if (choicesEl) {
     choicesEl.innerHTML = '';
-    if (scene.choices && scene.choices.length > 0) {
-      scene.choices.forEach(choix => {
-        const btn = document.createElement('button');
-        btn.className = 'btn btn-primary choice-btn';
-        btn.textContent = `${choix.text} — ${choix.fr}`;
-        btn.addEventListener('click', () => faireChoix(choix));
-        choicesEl.appendChild(btn);
-      });
-    }
+    scene.choices.forEach(choix => {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-primary choice-btn';
+      btn.textContent = `${choix.text} — ${choix.fr}`;
+      btn.addEventListener('click', () => faireChoix(choix));
+      choicesEl.appendChild(btn);
+    });
   }
 
-  // Animation : faire défiler vers le haut
+  // Progression
+  const progEl = document.getElementById('sceneProgres');
+  if (progEl) {
+    const total = Object.keys(SCENES).length;
+    const current = etat.historique.filter(s => s === sceneId).length;
+    progEl.textContent = `${Object.keys(SCENES).indexOf(sceneId) + 1}/${total}`;
+  }
+
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ===== GESTION DES CHOIX =====
+// ===== CHOIX =====
 export function faireChoix(choix) {
   if (!choix || !choix.next) return;
-
-  // Ajouter des points pour chaque choix
   etat.score += 2;
+  sauvegarder();
 
-  if (choix.next === '__restart__') {
-    restartAventure();
-    return;
+  switch (choix.next) {
+    case '__restart__':
+      restartAventure();
+      return;
+    case '__prononciation__':
+      window.location.href = '/prononciation.html';
+      return;
+    case '__memory__':
+      window.location.href = '/memory-match.html';
+      return;
+    case '__home__':
+      window.location.href = '/';
+      return;
+    default:
+      afficherScene(choix.next);
   }
-  if (choix.next === '__home__') {
-    window.location.href = '/';
-    return;
-  }
-
-  afficherScene(choix.next);
 }
 
-// ===== PRATIQUER UN MOT (reconnaissance vocale) =====
+// ===== PRATIQUER UN MOT =====
 export function pratiquerMot(mot) {
   if (!mot) return;
-
   const resultatEl = document.getElementById('micResult');
   if (!resultatEl) return;
 
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
-    resultatEl.textContent = '❌ Reconnaissance vocale non supportée. Utilisez Chrome.';
+    resultatEl.textContent = '❌ Utilisez Chrome ou Edge pour la reconnaissance vocale.';
     resultatEl.className = 'mic-result error';
     return;
   }
@@ -373,66 +466,60 @@ export function pratiquerMot(mot) {
   recognition.onresult = (event) => {
     const dit = event.results[0][0].transcript.toLowerCase();
     const attendu = mot.toLowerCase();
-
-    // Vérification approximative
     const correspond = dit.includes(attendu) || attendu.includes(dit) ||
-      distanceLevenshtein(dit, attendu) <= Math.floor(attendu.length / 3);
+      levenshtein(dit, attendu) <= Math.floor(attendu.length / 3);
 
     if (correspond) {
-      resultatEl.textContent = `✅ Parfait ! "${mot}" ✓ (+10 points)`;
+      resultatEl.textContent = `✅ Parfait ! « ${mot} » ✓ (+10 points)`;
       resultatEl.className = 'mic-result success';
       etat.score += 10;
-      playCorrectSound();
+      jouerSon(true);
     } else {
-      resultatEl.textContent = `❌ Vous avez dit : "${dit}". Essayez : "${mot}"`;
+      resultatEl.textContent = `❌ Vous avez dit : « ${dit} ». Essayez : « ${mot} » [${trouverPrononciation(mot)}]`;
       resultatEl.className = 'mic-result error';
-      playIncorrectSound();
+      jouerSon(false);
     }
     mettreAJourScore();
-    sauvegarderEtat();
+    sauvegarder();
   };
 
   recognition.onerror = (event) => {
-    if (event.error === 'no-speech') {
-      resultatEl.textContent = '⏰ Aucun discours détecté. Réessayez.';
-    } else if (event.error === 'not-allowed') {
-      resultatEl.textContent = '🚫 Microphone non autorisé.';
-    } else {
-      resultatEl.textContent = `❌ Erreur : ${event.error}`;
-    }
+    const msgs = {
+      'no-speech': '⏰ Aucun discours détecté. Réessayez.',
+      'not-allowed': '🚫 Microphone non autorisé.',
+      'audio-capture': '🎙️ Microphone introuvable.',
+    };
+    resultatEl.textContent = msgs[event.error] || `❌ Erreur : ${event.error}`;
     resultatEl.className = 'mic-result error';
   };
 
-  try {
-    recognition.start();
-  } catch (e) {
-    resultatEl.textContent = '❌ Erreur de démarrage du micro.';
+  try { recognition.start(); } catch (e) {
+    resultatEl.textContent = '❌ Erreur de démarrage.';
     resultatEl.className = 'mic-result error';
   }
 }
 
-// ===== RECOMMENCER L'AVENTURE =====
+function trouverPrononciation(mot) {
+  for (const scene of Object.values(SCENES)) {
+    for (const v of (scene.vocabulary || [])) {
+      if (v.ru === mot) return v.pron;
+    }
+    if (scene.phrase && scene.phrase.ru === mot) return scene.phrase.pron;
+  }
+  return '';
+}
+
+// ===== RECOMMENCER =====
 export function restartAventure() {
   if (!confirm('🔄 Recommencer l\'aventure ? Votre progression sera réinitialisée.')) return;
-
-  etat = {
-    sceneCourante: 'foret',
-    score: 0,
-    historique: [],
-    motsAppris: [],
-    completed: false,
-  };
-  sauvegarderEtat();
-  afficherScene('foret');
+  etat = { sceneCourante: 'debut', score: 0, historique: [], motsAppris: [] };
+  sauvegarder();
+  afficherScene('debut');
 }
 
 // ===== SAUVEGARDE =====
-function sauvegarderEtat() {
-  try {
-    localStorage.setItem('aventureState', JSON.stringify(etat));
-  } catch (e) {
-    console.warn('Impossible de sauvegarder:', e);
-  }
+function sauvegarder() {
+  try { localStorage.setItem('aventureRusse', JSON.stringify(etat)); } catch (e) {}
 }
 
 // ===== SCORE =====
@@ -444,40 +531,29 @@ function mettreAJourScore() {
 }
 
 // ===== SONS =====
-function playCorrectSound() {
+function jouerSon(correct) {
   try {
-    const a = new Audio('/assets/audio/correct.mp3');
+    const a = new Audio(correct ? '/assets/audio/correct.mp3' : '/assets/audio/incorrect.mp3');
     a.volume = 0.3;
     a.play().catch(() => {});
   } catch (e) {}
 }
 
-function playIncorrectSound() {
-  try {
-    const a = new Audio('/assets/audio/incorrect.mp3');
-    a.volume = 0.3;
-    a.play().catch(() => {});
-  } catch (e) {}
+// ===== DISTANCE LEVENSHTEIN =====
+function levenshtein(a, b) {
+  const m = [];
+  for (let i = 0; i <= b.length; i++) m[i] = [i];
+  for (let j = 0; j <= a.length; j++) m[0][j] = j;
+  for (let i = 1; i <= b.length; i++)
+    for (let j = 1; j <= a.length; j++)
+      m[i][j] = b[i-1] === a[j-1] ? m[i-1][j-1] : Math.min(m[i-1][j-1] + 1, m[i][j-1] + 1, m[i-1][j] + 1);
+  return m[b.length][a.length];
 }
 
-// ===== DISTANCE DE LEVENSHTEIN (approximation) =====
-function distanceLevenshtein(a, b) {
-  const matrix = [];
-  for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-  for (let i = 1; i <= b.length; i++) {
-    for (let j = 1; j <= a.length; j++) {
-      if (b[i-1] === a[j-1]) matrix[i][j] = matrix[i-1][j-1];
-      else matrix[i][j] = Math.min(matrix[i-1][j-1] + 1, matrix[i][j-1] + 1, matrix[i-1][j] + 1);
-    }
-  }
-  return matrix[b.length][a.length];
-}
+// ===== EXPORTS =====
+export { SCENES, etat, jouerSon };
 
-// ===== EXPORTER POUR LES TESTS =====
-export { SCENES, etat, sauvegarderEtat };
-
-// ===== ATTACHER À WINDOW =====
+// ===== WINDOW =====
 window.initAventure = initAventure;
 window.afficherScene = afficherScene;
 window.faireChoix = faireChoix;

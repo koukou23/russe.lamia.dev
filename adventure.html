@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aventure — Русский</title>
+  <title>Aventure Textuelle — Русский</title>
   <meta name="description" content="Aventure textuelle interactive pour apprendre le russe">
   
   <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,40 +13,50 @@
   
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="any">
   
   <style>
-    /* Styles spécifiques à l'aventure */
-    .adventure-header {
+    .adv-header {
       text-align: center;
-      padding: 1rem;
-      background: linear-gradient(135deg, var(--rose-gold-light), #FFF);
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--rose-gold-light), #fff);
       border-radius: var(--radius);
       margin-bottom: 1.5rem;
     }
-
+    .adv-header h1 { font-size: 2.2rem; }
+    
     .scene-image {
-      font-size: 3rem;
+      font-size: 3.5rem;
+      text-align: center;
       margin: 1rem 0;
       line-height: 1.4;
     }
-
+    
     .scene-description {
-      font-size: 1.15rem;
-      line-height: 1.8;
       background: var(--white);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1.8rem;
       box-shadow: var(--shadow);
       margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.9;
     }
-
     .scene-description strong {
       color: var(--burgundy);
-      cursor: help;
       border-bottom: 2px dotted var(--rose-gold);
+      cursor: help;
     }
-
+    
+    .regles-box {
+      background: linear-gradient(135deg, #FFF8F0, #FFF);
+      border: 2px solid var(--rose-gold);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .regles-box h3 { color: var(--burgundy); margin-bottom: 0.8rem; }
+    .regles-box ul { padding-left: 1.5rem; }
+    .regles-box li { margin-bottom: 0.4rem; }
+    
     .vocab-table {
       width: 100%;
       border-collapse: collapse;
@@ -56,27 +66,19 @@
       overflow: hidden;
       box-shadow: var(--shadow);
     }
-
     .vocab-table th {
       background: var(--burgundy);
       color: var(--white);
       padding: 0.75rem;
       text-align: left;
     }
-
     .vocab-table td {
       padding: 0.75rem;
       border-bottom: 1px solid #f0f0f0;
     }
-
-    .vocab-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .vocab-table tr:hover {
-      background: var(--rose-gold-light);
-    }
-
+    .vocab-table tr:last-child td { border-bottom: none; }
+    .vocab-table tr:hover { background: var(--rose-gold-light); }
+    
     .phrase-box {
       background: linear-gradient(135deg, var(--burgundy), #A00000);
       color: var(--white);
@@ -86,113 +88,89 @@
       text-align: center;
       box-shadow: var(--shadow);
     }
-
     .phrase-box strong {
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       color: var(--rose-gold);
     }
-
-    .phrase-box small {
-      opacity: 0.8;
-    }
-
+    .phrase-box small { opacity: 0.8; }
+    
     .choices-area {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
       margin: 1.5rem 0;
     }
-
     .choice-btn {
-      font-size: 1rem;
+      font-size: 1.05rem;
       padding: 1rem 1.5rem;
       text-align: left;
       width: 100%;
       border-radius: var(--radius);
     }
-
+    
     .mic-result {
-      padding: 0.75rem;
+      padding: 0.8rem;
       border-radius: 8px;
       margin: 0.75rem 0;
       text-align: center;
       font-weight: 500;
-      transition: all 0.3s ease;
     }
-
-    .mic-result.success {
-      background: #E8F5E9;
-      color: #2E7D32;
-    }
-
-    .mic-result.error {
-      background: #FFEBEE;
-      color: #C62828;
-    }
-
-    .mic-result.listening {
-      background: #FFF3E0;
-      color: #E65100;
-      animation: pulse-mic 1.5s infinite;
-    }
-
+    .mic-result.success { background: #E8F5E9; color: #2E7D32; }
+    .mic-result.error { background: #FFEBEE; color: #C62828; }
+    .mic-result.listening { background: #FFF3E0; color: #E65100; animation: pulse-mic 1.5s infinite; }
+    
     @keyframes pulse-mic {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.6; }
     }
-
+    
     .game-stats {
       display: flex;
       gap: 1.5rem;
       justify-content: center;
       flex-wrap: wrap;
-      margin: 1rem 0;
+      margin: 1rem 0 1.5rem;
     }
-
     .stat-item {
       background: var(--white);
       border-radius: var(--radius);
       padding: 0.75rem 1.5rem;
       box-shadow: var(--shadow);
       text-align: center;
-      min-width: 100px;
+      min-width: 110px;
     }
-
     .stat-item .stat-value {
       font-family: var(--font-title);
-      font-size: 1.8rem;
+      font-size: 2rem;
       color: var(--burgundy);
       font-weight: 700;
     }
-
     .stat-item .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: #666;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
-
+    
     .btn-small {
-      padding: 4px 12px;
+      padding: 4px 14px;
       font-size: 0.85rem;
       border-radius: 20px;
     }
-
-    .btn-restart {
-      margin-top: 1rem;
+    
+    .nav-links-jeux {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
     }
-
+    
     @media (max-width: 600px) {
-      .game-stats {
-        gap: 0.75rem;
-      }
-      .stat-item {
-        min-width: 80px;
-        padding: 0.5rem 1rem;
-      }
-      .stat-item .stat-value {
-        font-size: 1.4rem;
-      }
+      .game-stats { gap: 0.75rem; }
+      .stat-item { min-width: 80px; padding: 0.5rem 1rem; }
+      .stat-item .stat-value { font-size: 1.5rem; }
+      .adv-header h1 { font-size: 1.5rem; }
     }
   </style>
 </head>
@@ -211,7 +189,7 @@
 
   <main>
     <div class="container">
-      <!-- Stats bar -->
+      <!-- STATS -->
       <div class="game-stats">
         <div class="stat-item">
           <div class="stat-value" id="score">0</div>
@@ -222,31 +200,39 @@
           <div class="stat-label">Mots appris</div>
         </div>
         <div class="stat-item">
-          <div class="stat-value" id="sceneProgres">1/7</div>
+          <div class="stat-value" id="sceneProgres">1/13</div>
           <div class="stat-label">Scène</div>
         </div>
       </div>
 
-      <!-- Scene display -->
-      <div class="adventure-header">
-        <h1 id="sceneTitle">🌲 Лес — La Forêt Mystérieuse</h1>
+      <!-- TITRE -->
+      <div class="adv-header">
+        <h1 id="sceneTitle">🌲 Commencer l'Aventure</h1>
       </div>
 
+      <!-- IMAGE -->
       <div class="scene-image" id="sceneImage">🌲🌳🌲</div>
 
+      <!-- RÈGLES -->
+      <div class="regles-box" id="sceneRegles" style="display:none;">
+        <h3>📋 Règles du Jeu</h3>
+        <ul id="reglesList"></ul>
+      </div>
+
+      <!-- DESCRIPTION -->
       <div class="scene-description" id="sceneDescription">
         Chargement de l'aventure...
       </div>
 
-      <!-- Vocabulary table -->
-      <h3>📚 Vocabulaire à apprendre</h3>
+      <!-- VOCABULAIRE -->
+      <h3>📚 Vocabulaire Russe</h3>
       <table class="vocab-table">
         <thead>
           <tr>
             <th>Russe</th>
             <th>Français</th>
             <th>Prononciation</th>
-            <th>Pratiquer</th>
+            <th>🎤</th>
           </tr>
         </thead>
         <tbody id="vocabList">
@@ -254,45 +240,39 @@
         </tbody>
       </table>
 
-      <!-- Phrase utile -->
-      <div class="phrase-box" id="phraseUtile">
-        <strong>Я потерялся</strong><br>
-        <em>Je suis perdu</em><br>
-        <small>[Ya patiéryalsia]</small>
-      </div>
+      <!-- PHRASE UTILE -->
+      <div class="phrase-box" id="phraseUtile"></div>
 
-      <!-- Microphone result -->
-      <div class="mic-result" id="micResult">🎤 Cliquez sur un mot pour pratiquer votre prononciation</div>
+      <!-- RÉSULTAT MICRO -->
+      <div class="mic-result" id="micResult">🎤 Cliquez sur 🎤 à côté d'un mot pour pratiquer votre prononciation</div>
 
-      <!-- Choices -->
+      <!-- CHOIX -->
       <h3>🎯 Que faites-vous ?</h3>
-      <div class="choices-area" id="sceneChoices">
-        <button class="btn btn-primary choice-btn">Chargement...</button>
-      </div>
+      <div class="choices-area" id="sceneChoices"></div>
 
-      <!-- Restart -->
-      <div class="text-center btn-restart">
-        <button class="btn btn-outline" onclick="window.restartAventure()">🔄 Recommencer l'aventure</button>
+      <!-- LIENS VERS LES JEUX -->
+      <div class="nav-links-jeux">
+        <a href="/prononciation.html" class="btn btn-secondary">🎤 Prononciation</a>
+        <a href="/memory-match.html" class="btn btn-secondary">🧠 Memory Match</a>
+        <button class="btn btn-outline" onclick="window.restartAventure()">🔄 Recommencer</button>
       </div>
     </div>
   </main>
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 Русский — Aventure textuelle interactive</p>
+      <p>&copy; 2026 Русский — Aventure Textuelle Interactive</p>
     </div>
   </footer>
 
   <script type="module" src="/js/adventure.js"></script>
   <script>
-    // Enregistrement du Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js')
         .then(reg => console.log('✅ SW enregistré'))
         .catch(err => console.error('❌ Erreur SW:', err));
     }
 
-    // Lancer l'aventure au chargement
     document.addEventListener('DOMContentLoaded', () => {
       if (window.initAventure) window.initAventure();
     });
