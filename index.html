@@ -4,24 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Русский — Apprenez le russe en jouant</title>
-  <meta name="description" content="Plateforme interactive pour apprendre le russe : reconnaissance vocale, jeu de mémoire, et plus !">
+  <meta name="description" content="Plateforme interactive pour apprendre le russe : aventure textuelle, reconnaissance vocale, jeu de mémoire">
   
-  <!-- Preload fonts -->
   <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/CormorantGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  
-  <!-- Preload audio -->
   <link rel="preload" href="/assets/audio/correct.mp3" as="audio" crossorigin>
   <link rel="preload" href="/assets/audio/incorrect.mp3" as="audio" crossorigin>
   
-  <!-- Styles -->
   <link rel="stylesheet" href="/css/style.css">
-  
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="any">
   
-  <!-- Open Graph -->
   <meta property="og:title" content="Русский — Apprenez le russe en jouant">
   <meta property="og:description" content="Plateforme interactive pour apprendre le russe">
   <meta property="og:type" content="website">
@@ -32,6 +25,7 @@
       <a href="/" class="logo">Русский</a>
       <nav>
         <a href="/">Accueil</a>
+        <a href="/adventure.html">Aventure</a>
         <a href="/prononciation.html">Prononciation</a>
         <a href="/memory-match.html">Memory</a>
       </nav>
@@ -44,6 +38,12 @@
         <h1>🇷🇺 Изучайте русский язык</h1>
         <p class="subtitle">Apprenez le russe de façon ludique et interactive</p>
         <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">📖</div>
+            <h3>Aventure Textuelle</h3>
+            <p>Explorez un monde mystérieux en russe ! Faites des choix et apprenez du vocabulaire en chemin.</p>
+            <a href="/adventure.html" class="btn btn-primary">Jouer →</a>
+          </div>
           <div class="card">
             <div class="card-icon">🎤</div>
             <h3>Reconnaissance Vocale</h3>
@@ -71,16 +71,16 @@
         <h2>Comment ça marche ?</h2>
         <div class="card-grid">
           <div class="card">
-            <h3>1. Choisissez votre exercice</h3>
-            <p>Sélectionnez la reconnaissance vocale pour pratiquer votre prononciation, ou le jeu de mémoire pour enrichir votre vocabulaire.</p>
+            <h3>1. Vivez l'aventure</h3>
+            <p>Plongez dans une histoire interactive où chaque choix vous apprend de nouveaux mots russes. Parcourez la forêt, traversez la rivière, explorez le village !</p>
           </div>
           <div class="card">
-            <h3>2. Entraînez-vous</h3>
-            <p>Répétez les mots russes à voix haute ou associez les cartes. Un feedback immédiat vous aide à progresser.</p>
+            <h3>2. Parlez et jouez</h3>
+            <p>Utilisez le micro pour pratiquer votre prononciation des mots russes. Jouez au memory pour renforcer votre vocabulaire de façon ludique.</p>
           </div>
           <div class="card">
-            <h3>3. Suivez vos progrès</h3>
-            <p>Votre score est sauvegardé automatiquement. Relevez des défis et battez vos records !</p>
+            <h3>3. Progressez</h3>
+            <p>Votre score et les mots appris sont sauvegardés automatiquement. Relevez des défis et battez vos records !</p>
           </div>
         </div>
       </div>
@@ -100,39 +100,33 @@
   </footer>
 
   <script>
-    // Enregistrement du Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js')
         .then(reg => console.log('✅ SW enregistré avec scope:', reg.scope))
         .catch(err => console.error('❌ Erreur SW:', err));
     }
 
-    // Demande de permission pour les notifications
     async function demanderNotification() {
       if (!('Notification' in window)) {
         alert('Les notifications ne sont pas supportées par votre navigateur.');
         return;
       }
-      
       if (Notification.permission === 'granted') {
         alert('✅ Les notifications sont déjà activées !');
         return;
       }
-      
       if (Notification.permission === 'denied') {
-        alert('❌ Les notifications ont été bloquées. Veuillez les réactiver dans les paramètres de votre navigateur.');
+        alert('❌ Les notifications ont été bloquées.');
         return;
       }
-      
       const permission = await Notification.requestPermission();
       if (permission === 'granted') {
-        alert('✅ Notifications activées ! Vous recevrez des rappels pour pratiquer.');
+        alert('✅ Notifications activées !');
       } else {
-        alert('❌ Permission refusée. Vous pouvez toujours pratiquer sans notifications.');
+        alert('❌ Permission refusée.');
       }
     }
 
-    // Test de notification
     async function testerNotification() {
       if (Notification.permission === 'granted') {
         navigator.serviceWorker.ready.then(reg => {

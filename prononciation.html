@@ -21,6 +21,7 @@
       <a href="/" class="logo">Русский</a>
       <nav>
         <a href="/">Accueil</a>
+        <a href="/adventure.html">Aventure</a>
         <a href="/prononciation.html">Prononciation</a>
         <a href="/memory-match.html">Memory</a>
       </nav>
@@ -44,6 +45,7 @@
         
         <div class="mt-2">
           <button class="btn btn-secondary" onclick="changerMot()">🔄 Mot suivant</button>
+          <a href="/adventure.html" class="btn btn-outline" style="margin-left:8px;">📖 Dans l'aventure</a>
         </div>
       </div>
     </section>
@@ -69,7 +71,6 @@
         .catch(err => console.error('❌ Erreur SW:', err));
     }
 
-    // Démarrer avec un premier mot
     document.addEventListener('DOMContentLoaded', () => {
       if (window.changerMot) window.changerMot();
     });

@@ -21,6 +21,7 @@
       <a href="/" class="logo">Русский</a>
       <nav>
         <a href="/">Accueil</a>
+        <a href="/adventure.html">Aventure</a>
         <a href="/prononciation.html">Prononciation</a>
         <a href="/memory-match.html">Memory</a>
       </nav>
@@ -41,6 +42,7 @@
         
         <div class="mt-2">
           <button class="btn btn-primary" onclick="initJeu()">🔄 Nouvelle partie</button>
+          <a href="/adventure.html" class="btn btn-outline" style="margin-left:8px;">📖 Dans l'aventure</a>
         </div>
       </div>
     </section>
@@ -66,7 +68,6 @@
         .catch(err => console.error('❌ Erreur SW:', err));
     }
 
-    // Initialiser le jeu au chargement
     document.addEventListener('DOMContentLoaded', () => {
       if (window.initJeu) window.initJeu();
     });
