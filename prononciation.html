@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prononciation — Русский</title>
+  <meta name="description" content="Pratiquez la prononciation russe avec la reconnaissance vocale">
+  
+  <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CormorantGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/audio/correct.mp3" as="audio" crossorigin>
+  <link rel="preload" href="/assets/audio/incorrect.mp3" as="audio" crossorigin>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Русский</a>
+      <nav>
+        <a href="/">Accueil</a>
+        <a href="/prononciation.html">Prononciation</a>
+        <a href="/memory-match.html">Memory</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pronunciation-area">
+      <div class="container">
+        <h1>🎤 Практика произношения</h1>
+        <p class="subtitle">Appuyez sur le micro et répétez le mot affiché</p>
+        
+        <div class="word-display" id="wordDisplay">Привет</div>
+        
+        <button class="mic-btn" id="micBtn" onclick="demarrerReconnaissance()" aria-label="Commencer la reconnaissance vocale">
+          🎙️
+        </button>
+        
+        <div class="result-text" id="resultat"></div>
+        <div class="feedback-text" id="feedback"></div>
+        
+        <div class="mt-2">
+          <button class="btn btn-secondary" onclick="changerMot()">🔄 Mot suivant</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="notification-test">
+      <div class="container">
+        <button class="btn btn-outline" onclick="testerNotification()">🔔 Tester les notifications</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Русский — Apprentissage ludique du russe</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/prononciation.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('✅ SW enregistré'))
+        .catch(err => console.error('❌ Erreur SW:', err));
+    }
+
+    // Démarrer avec un premier mot
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.changerMot) window.changerMot();
+    });
+
+    async function testerNotification() {
+      if (Notification.permission === 'granted') {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.showNotification('🎤 Prononciation', {
+            body: 'Continuez à pratiquer votre prononciation russe !',
+            icon: '/favicon.svg'
+          });
+        });
+      } else {
+        alert('Activez d\'abord les notifications depuis la page d\'accueil.');
+      }
+    }
+  </script>
+</body>
+</html>

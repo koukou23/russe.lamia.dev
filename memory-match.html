@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Match — Русский</title>
+  <meta name="description" content="Jeu de memory pour apprendre le vocabulaire russe">
+  
+  <link rel="preload" href="/assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/CormorantGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/audio/correct.mp3" as="audio" crossorigin>
+  <link rel="preload" href="/assets/audio/incorrect.mp3" as="audio" crossorigin>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">Русский</a>
+      <nav>
+        <a href="/">Accueil</a>
+        <a href="/prononciation.html">Prononciation</a>
+        <a href="/memory-match.html">Memory</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="game-area">
+      <div class="container">
+        <h1>🧠 Парное запоминание</h1>
+        <p class="subtitle">Associez les mots russes à leur traduction française</p>
+        
+        <div class="score-display">
+          Score : <span id="score">0</span> | Paires trouvées : <span id="paires">0</span>/<span id="totalPaires">6</span>
+        </div>
+        
+        <div class="memory-grid" id="memoryGrid"></div>
+        
+        <div class="mt-2">
+          <button class="btn btn-primary" onclick="initJeu()">🔄 Nouvelle partie</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="notification-test">
+      <div class="container">
+        <button class="btn btn-outline" onclick="testerNotification()">🔔 Tester les notifications</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Русский — Apprentissage ludique du russe</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/memory-match.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('✅ SW enregistré'))
+        .catch(err => console.error('❌ Erreur SW:', err));
+    }
+
+    // Initialiser le jeu au chargement
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.initJeu) window.initJeu();
+    });
+
+    async function testerNotification() {
+      if (Notification.permission === 'granted') {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.showNotification('🧠 Memory Match', {
+            body: 'Revenez jouer et battez votre record !',
+            icon: '/favicon.svg'
+          });
+        });
+      } else {
+        alert('Activez d\'abord les notifications depuis la page d\'accueil.');
+      }
+    }
+  </script>
+</body>
+</html>
