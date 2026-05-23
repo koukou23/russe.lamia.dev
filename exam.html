@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 Examens & Test de niveau — Русский</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+/* ===== EXAM HUB ===== */
+.exam-hub { padding: 1rem 0; }
+
+.exam-tabs {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.exam-tab {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: var(--font-text);
+  transition: all 0.3s ease;
+}
+
+.exam-tab:hover { border-color: var(--pink); color: var(--cream); }
+
+.exam-tab.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(201, 169, 110, 0.15);
+}
+
+.exam-info-card {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+.exam-info-card h2 {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+
+.exam-info-card p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.exam-duree {
+  margin-top: 1rem;
+  font-size: 0.9rem !important;
+  color: var(--text-muted) !important;
+}
+
+.placement-benefits {
+  text-align: left;
+  background: rgba(255, 143, 171, 0.06);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin: 1.2rem 0;
+}
+
+.placement-benefits ul {
+  list-style: none;
+  padding: 0.5rem 0 0;
+}
+
+.placement-benefits li {
+  padding: 0.3rem 0;
+  color: var(--cream);
+  font-size: 0.9rem;
+}
+
+.btn-start {
+  margin-top: 1.2rem;
+  font-size: 1.1rem;
+  padding: 0.8rem 2rem;
+}
+
+/* Exam Question */
+.exam-progress-bar {
+  height: 4px;
+  background: rgba(255, 245, 240, 0.1);
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.exam-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.exam-counter {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.exam-question-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+.exam-q-text {
+  font-size: 1.2rem;
+  color: var(--cream);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.exam-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.exam-opt-btn {
+  background: rgba(255, 245, 240, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: var(--font-text);
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.exam-opt-btn:hover {
+  background: rgba(255, 143, 171, 0.1);
+  border-color: var(--pink);
+  color: var(--cream);
+}
+
+.exam-opt-btn.correct {
+  background: rgba(168, 230, 207, 0.2);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.exam-opt-btn.wrong {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.exam-opt-btn:disabled { cursor: default; opacity: 0.8; }
+
+/* Results */
+.result-placement, .result-exam {
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease;
+}
+
+.result-exam {
+  text-align: center;
+}
+
+.result-header {
+  margin-bottom: 1.5rem;
+}
+
+.result-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.result-header h2 {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--cream);
+}
+
+.result-score-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+  border: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto;
+  box-shadow: 0 0 30px rgba(201, 169, 110, 0.15);
+}
+
+.result-pct {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.result-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+.result-grade {
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.result-links, .reco-links {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Level Chart */
+.level-chart {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.level-chart h3 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 245, 240, 0.05);
+}
+
+.chart-row.recommended {
+  background: rgba(168, 230, 207, 0.06);
+  border-radius: 8px;
+  padding: 0.5rem 0.5rem;
+  margin: 0 -0.5rem;
+}
+
+.chart-label {
+  width: 60px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.chart-bar-bg {
+  flex: 1;
+  height: 18px;
+  background: rgba(255, 245, 240, 0.06);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 9px;
+  transition: width 1s ease;
+  min-width: 4px;
+}
+
+.chart-value {
+  width: 35px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.chart-badge {
+  font-size: 0.7rem;
+  color: var(--mint);
+  white-space: nowrap;
+  margin-left: 0.3rem;
+}
+
+.recommendation-card {
+  background: linear-gradient(135deg, rgba(74, 14, 46, 0.5), rgba(45, 10, 28, 0.5));
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.recommendation-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.recommendation-card p {
+  color: var(--cream);
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .exam-tab { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+  .exam-info-card { padding: 1.5rem; }
+  .exam-question-card { padding: 1.2rem; }
+  .exam-q-text { font-size: 1.05rem; }
+  .level-chart { padding: 1rem; }
+  .chart-label { width: 45px; font-size: 0.7rem; }
+}
+
+@media (max-width: 480px) {
+  .exam-tabs { gap: 0.25rem; }
+  .exam-tab { font-size: 0.7rem; padding: 0.3rem 0.5rem; }
+  .result-score-circle { width: 110px; height: 110px; }
+  .result-pct { font-size: 2rem; }
+}
+  </style>
+</head>
+<body>
+<!-- Floating decorations -->
+<div class="deco-sparkle" style="top:20px;right:30px;">✨</div>
+<div class="deco-heart" style="bottom:30px;left:20px;">💕</div>
+<div class="deco-sparkle" style="bottom:100px;right:40px;animation-delay:1s;">🌸</div>
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-rose">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B0000"/>
+            <stop offset="60%" stop-color="#CC0000"/>
+            <stop offset="100%" stop-color="#FF1A1A"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CC0000"/>
+            <stop offset="70%" stop-color="#8B0000"/>
+            <stop offset="100%" stop-color="#4A0E2E"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D5A27"/>
+            <stop offset="100%" stop-color="#1A3A15"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 130 Q95 150 100 185" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 155 L88 148 L97 152" fill="#2D5A27" stroke="#1A3A15" stroke-width="0.5"/>
+        <path d="M100 165 Q120 155 125 170 Q115 175 100 165Z" fill="#3A7A33" stroke="#2D5A27" stroke-width="0.8"/>
+        <path d="M100 165 Q115 160 120 168" fill="none" stroke="#2D5A27" stroke-width="0.5"/>
+        <path d="M100 45 Q60 35 50 70 Q45 90 65 100 Q55 120 75 130 Q90 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 45 Q140 35 150 70 Q155 90 135 100 Q145 120 125 130 Q110 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 55 Q70 50 60 80 Q55 100 75 110 Q80 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 55 Q130 50 140 80 Q145 100 125 110 Q120 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 65 Q75 65 70 90 Q68 105 85 110 Q90 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <path d="M100 65 Q125 65 130 90 Q132 105 115 110 Q110 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <ellipse cx="100" cy="90" rx="15" ry="18" fill="#8B0000"/>
+        <ellipse cx="100" cy="90" rx="10" ry="12" fill="#6B0000"/>
+        <ellipse cx="100" cy="90" rx="5" ry="7" fill="#4A0000"/>
+        <circle cx="65" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="135" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="100" cy="45" r="1.5" fill="#FFD700" opacity="0.4"/>
+        <circle cx="55" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+        <circle cx="145" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+      </svg>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="mascot">🦊</div>
+    </div>
+    <div class="splash-quote-ru">"Есть в мире только одно счастье — <br>любить и быть любимым."</div>
+    <div class="splash-quote-fr">"Il n'y a qu'un seul bonheur dans ce monde — <br>aimer et être aimé."</div>
+    <div class="splash-quote-en">"There is only one happiness in the world — <br>to love and to be loved."</div>
+    <button id="splash-btn" class="splash-button">
+      <span class="splash-btn-text">C'est parti mon amour ! 🌸</span>
+      <span class="splash-btn-sub">Clique pour commencer l'aventure 🦊✨</span>
+    </button>
+  </div>
+</div>
+
+<div id="particles"></div>
+<header>
+  <div class="header-content">
+    <div class="header-ornament">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q30 0 50 10 Q70 20 100 10 Q130 0 150 10 Q170 20 200 10" fill="none" stroke="url(#ornGrad)" stroke-width="0.8"/>
+        <circle cx="100" cy="10" r="2" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1 class="title">Russian with Lamia</h1>
+    <p class="subtitle">Le russe est la langue de l'amour 💕 — apprends-le avec passion, un mot doux à la fois... 🦊🌸</p>
+    <nav>
+      <a href="index.html" class="nav-home">🏠 Accueil</a>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="apprentissage">
+          📚 Apprentissage <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-apprentissage">
+          <a href="apprentissage.html" class="nav-subs-featured">📖 Cours</a>
+          <a href="alphabet.html">🔤 Alphabet</a>
+          <a href="flashcards.html">🃏 Flashcards</a>
+          <a href="prononciation.html">🎤 Prononciation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="jeux">
+          🎮 Jeux <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-jeux">
+          <a href="quiz.html">❓ Quiz</a>
+          <a href="hangman.html">💀 Pendu</a>
+          <a href="listening.html">👂 Écoute</a>
+          <a href="memory-match.html">🧠 Memory</a>
+          <a href="color-match.html" class="nav-subs-new">🎨 Color Match</a>
+          <a href="word-scramble.html" class="nav-subs-new">🔤 Word Scramble</a>
+          <a href="phrase-puzzle.html" class="nav-subs-new">🧩 Phrase Puzzle</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="progression">
+          📊 Progression <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-progression">
+          <a href="parcours.html">🧭 Parcours</a>
+          <a href="exam.html">📝 Examen</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-ornament bottom">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8B4B8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#E8B4B8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8B4B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q40 0 80 10 Q120 20 160 10 Q180 5 200 10" fill="none" stroke="url(#ornGrad2)" stroke-width="0.6"/>
+        <circle cx="40" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="120" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="160" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main>
+<section class="exam-hub">
+  <div class="container">
+    <h1 class="hub-title">📝 Examens & Test de niveau</h1>
+    <p class="hub-subtitle">Choisis ton examen ou passe le test de placement pour évaluer ton niveau ! 🌸</p>
+    
+    <!-- Level Tabs -->
+    <div class="exam-tabs">
+      <button class="exam-tab active" data-exam="placement">🎯 Placement</button>
+      <button class="exam-tab" data-exam="a1">🌱 A1</button>
+      <button class="exam-tab" data-exam="a2">🌿 A2</button>
+      <button class="exam-tab" data-exam="b1">🌳 B1</button>
+      <button class="exam-tab" data-exam="b2">🌟 B2</button>
+      <button class="exam-tab" data-exam="c1">💎 C1</button>
+      <button class="exam-tab" data-exam="c2">👑 C2</button>
+    </div>
+    
+    <!-- Info Area -->
+    <div id="exam-info" class="exam-info"></div>
+    
+    <!-- Exam Content -->
+    <div id="exam-content" class="exam-content"></div>
+    
+    <!-- Result Area -->
+    <div id="exam-result" class="exam-result" style="display:none;"></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-ornament">
+    <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="footerOrn" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 10 Q25 5 50 10 Q75 15 100 10 Q125 5 150 10 Q175 15 200 10" fill="none" stroke="url(#footerOrn)" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="footer-content">
+    <p class="footer-brand">Russian with Lamia</p>
+    <p class="footer-russian">С любовью к русскому языку</p>
+    <div class="footer-divider">
+      <svg viewBox="0 0 100 8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 4 Q25 0 50 4 Q75 8 100 4" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="50" cy="4" r="1.5" fill="#C9A96E" opacity="0.3"/>
+      </svg>
+    </div>
+    <p class="footer-copy">Fait avec 💕 pour toi — Russian with Lamia 2026</p>
+  </div>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="4" x2="20" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="4" x2="4" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script>
+var examData = {
+  placement: {
+    titre: '🎯 Test de placement',
+    desc: '25 questions pour évaluer ton niveau et te recommander un parcours personnalisé. Les questions deviennent de plus en plus difficiles.',
+    duree: '~10 minutes',
+    questions: [
+      { niveau: 'a1', question: 'Comment dit-on "Bonjour" (formel) en russe ?', options: ['Привет', 'Здравствуйте', 'Пока', 'Добрый'], reponse: 1 },
+      { niveau: 'a1', question: '"Мама" signifie ?', options: ['Papa', 'Maman', 'Sœur', 'Grand-mère'], reponse: 1 },
+      { niveau: 'a1', question: 'Quel mot signifie "Rouge" ?', options: ['Синий', 'Зелёный', 'Красный', 'Жёлтый'], reponse: 2 },
+      { niveau: 'a1', question: 'Combien de lettres dans l\'alphabet russe ?', options: ['26', '31', '33', '29'], reponse: 2 },
+      { niveau: 'a1', question: 'Comment dit-on "merci" ?', options: ['Пожалуйста', 'Спасибо', 'Извините', 'Да'], reponse: 1 },
+      { niveau: 'a1', question: '"Кошка" — c\'est ?', options: ['Chien', 'Chat', 'Oiseau', 'Poisson'], reponse: 1 },
+      { niveau: 'a1', question: 'Quel chiffre signifie "5" ?', options: ['Три', 'Семь', 'Пять', 'Девять'], reponse: 2 },
+      { niveau: 'a2', question: '"Хлеб" signifie ?', options: ['Lait', 'Pain', 'Viande', 'Eau'], reponse: 1 },
+      { niveau: 'a2', question: 'Le pluriel de "книга" (livre) est ?', options: ['Книги', 'Книга', 'Книгу', 'Книгой'], reponse: 0 },
+      { niveau: 'a2', question: '"Я иду в школу" signifie ?', options: ['Je vais au parc', 'Je vais à l\'école', 'Je viens de l\'école', 'Je suis à l\'école'], reponse: 1 },
+      { niveau: 'a2', question: 'Comment dit-on "froid" ?', options: ['Тепло', 'Холодно', 'Жарко', 'Ветрено'], reponse: 1 },
+      { niveau: 'a2', question: '"Магазин" — c\'est ?', options: ['Pharmacie', 'Magasin', 'École', 'Hôpital'], reponse: 1 },
+      { niveau: 'a2', question: '"Большой" signifie ?', options: ['Petit', 'Grand', 'Beau', 'Cher'], reponse: 1 },
+      { niveau: 'b1', question: '"Путешествие" signifie ?', options: ['Travail', 'Voyage', 'Maison', 'École'], reponse: 1 },
+      { niveau: 'b1', question: 'Я ___ в Москву (voyage terminé). Quelle forme ?', options: ['еду', 'ездил', 'поеду', 'ехал'], reponse: 1 },
+      { niveau: 'b1', question: '"Билет" — c\'est ?', options: ['Passeport', 'Billet', 'Bagage', 'Hôtel'], reponse: 1 },
+      { niveau: 'b1', question: 'L\'imperfectif de "прочитать" est ?', options: ['Читать', 'Почитать', 'Зачитать', 'Вычитать'], reponse: 0 },
+      { niveau: 'b1', question: '"Работа" signifie ?', options: ['Repos', 'Travail', 'Étude', 'Voyage'], reponse: 1 },
+      { niveau: 'b2', question: 'Combien de cas en russe ?', options: ['4', '5', '6', '7'], reponse: 2 },
+      { niveau: 'b2', question: '"Театр" — c\'est ?', options: ['Cinéma', 'Théâtre', 'Musée', 'Concert'], reponse: 1 },
+      { niveau: 'b2', question: '"Новости" signifie ?', options: ['Actualités', 'Histoire', 'Science', 'Culture'], reponse: 0 },
+      { niveau: 'b2', question: 'Verbe de mouvement indéterminé "ходить" ?', options: ['Aller (direction)', 'Marcher (général)', 'Courir', 'Venir'], reponse: 1 },
+      { niveau: 'c1', question: '"Несмотря на" signifie ?', options: ['Grâce à', 'Malgré', 'À cause de', 'Pendant'], reponse: 1 },
+      { niveau: 'c1', question: '"Исследование" — c\'est ?', options: ['Recherche', 'Enseignement', 'Développement', 'Découverte'], reponse: 0 },
+      { niveau: 'c2', question: '"Достопримечательность" signifie ?', options: ['Monument historique', 'Site touristique', 'Musée', 'Exposition'], reponse: 1 }
+    ]
+  },
+  a1: {
+    titre: '🌱 Examen A1 - Débutant',
+    desc: '10 questions pour valider le niveau A1 : alphabet, salutations, nombres, couleurs, famille.',
+    duree: '~5 minutes',
+    questions: [
+      { question: 'Comment dit-on "Bonjour" (formel) en russe ?', options: ['Привет', 'Здравствуйте', 'Пока', 'Добрый'], reponse: 1 },
+      { question: '"Мама" signifie ?', options: ['Papa', 'Maman', 'Sœur', 'Tante'], reponse: 1 },
+      { question: 'Quel mot signifie "Rouge" ?', options: ['Синий', 'Зелёный', 'Красный', 'Жёлтый'], reponse: 2 },
+      { question: 'Combien de lettres dans l\'alphabet cyrillique russe ?', options: ['26', '31', '33', '29'], reponse: 2 },
+      { question: 'Comment dit-on "merci" en russe ?', options: ['Пожалуйста', 'Спасибо', 'Извините', 'Да'], reponse: 1 },
+      { question: '"Кошка" — c\'est ?', options: ['Chien', 'Chat', 'Oiseau', 'Poisson'], reponse: 1 },
+      { question: 'Quel nombre signifie "5" ?', options: ['Три', 'Семь', 'Пять', 'Девять'], reponse: 2 },
+      { question: 'Comment dit-on "Au revoir" ?', options: ['Привет', 'До свидания', 'Спасибо', 'Да'], reponse: 1 },
+      { question: '"Папа" signifie ?', options: ['Maman', 'Papa', 'Frère', 'Grand-père'], reponse: 1 },
+      { question: 'Quel mot signifie "Bleu" ?', options: ['Красный', 'Синий', 'Зелёный', 'Белый'], reponse: 1 }
+    ]
+  },
+  a2: {
+    titre: '🌿 Examen A2 - Élémentaire',
+    desc: '10 questions pour valider le niveau A2 : nourriture, ville, météo, pluriel, prépositions.',
+    duree: '~5 minutes',
+    questions: [
+      { question: '"Хлеб" signifie ?', options: ['Lait', 'Pain', 'Viande', 'Eau'], reponse: 1 },
+      { question: 'Le pluriel de "книга" (livre) est ?', options: ['Книги', 'Книга', 'Книгу', 'Книгой'], reponse: 0 },
+      { question: '"Я иду в школу" signifie ?', options: ['Je vais au parc', 'Je vais à l\'école', 'Je viens de l\'école', 'Je suis à l\'école'], reponse: 1 },
+      { question: 'Comment dit-on "froid" ?', options: ['Тепло', 'Холодно', 'Жарко', 'Ветрено'], reponse: 1 },
+      { question: '"Магазин" — c\'est ?', options: ['Pharmacie', 'Magasin', 'École', 'Hôpital'], reponse: 1 },
+      { question: '"Большой" signifie ?', options: ['Petit', 'Grand', 'Beau', 'Cher'], reponse: 1 },
+      { question: 'Comment dit-on "Soleil" en russe ?', options: ['Дождь', 'Снег', 'Солнце', 'Ветер'], reponse: 2 },
+      { question: '"Сестра" — c\'est ?', options: ['Frère', 'Sœur', 'Cousine', 'Mère'], reponse: 1 },
+      { question: 'В (v) est une préposition de ?', options: ['Temps', 'Lieu', 'Cause', 'Moyen'], reponse: 1 },
+      { question: 'Comment dit-on "Bon" ou "Bien" ?', options: ['Плохо', 'Хорошо', 'Быстро', 'Медленно'], reponse: 1 }
+    ]
+  },
+  b1: {
+    titre: '🌳 Examen B1 - Intermédiaire',
+    desc: '10 questions pour valider le niveau B1 : voyages, travail, aspects verbaux, cas.',
+    duree: '~5 minutes',
+    questions: [
+      { question: '"Путешествие" signifie ?', options: ['Travail', 'Voyage', 'Maison', 'École'], reponse: 1 },
+      { question: 'Я ___ в Москву (voyage terminé). Quel verbe ?', options: ['еду', 'ездил', 'поеду', 'ехал'], reponse: 1 },
+      { question: '"Билет" — c\'est ?', options: ['Passeport', 'Billet', 'Bagage', 'Hôtel'], reponse: 1 },
+      { question: 'L\'imperfectif de "прочитать" est ?', options: ['Читать', 'Почитать', 'Зачитать', 'Вычитать'], reponse: 0 },
+      { question: '"Работа" signifie ?', options: ['Repos', 'Travail', 'Étude', 'Voyage'], reponse: 1 },
+      { question: '"Самолёт" — c\'est ?', options: ['Train', 'Bateau', 'Avion', 'Voiture'], reponse: 2 },
+      { question: '"Гостиница" signifie ?', options: ['Restaurant', 'Hôtel', 'Gare', 'Aéroport'], reponse: 1 },
+      { question: 'Quel cas répond à "кого?" (qui) ?', options: ['Nominatif', 'Accusatif', 'Génitif', 'Datif'], reponse: 2 },
+      { question: '"Договор" — c\'est ?', options: ['Contrat', 'Réunion', 'Salaire', 'Bureau'], reponse: 0 },
+      { question: 'Quel verbe signifie "aller à pied" ?', options: ['Ехать', 'Идти', 'Лететь', 'Плыть'], reponse: 1 }
+    ]
+  },
+  b2: {
+    titre: '🌟 Examen B2 - Intermédiaire avancé',
+    desc: '8 questions pour valider le niveau B2 : verbes de mouvement, cas complexes, culture.',
+    duree: '~5 minutes',
+    questions: [
+      { question: 'Combien de cas en russe ?', options: ['4', '5', '6', '7'], reponse: 2 },
+      { question: '"Театр" — c\'est ?', options: ['Cinéma', 'Théâtre', 'Musée', 'Concert'], reponse: 1 },
+      { question: '"Новости" signifie ?', options: ['Actualités', 'Histoire', 'Science', 'Culture'], reponse: 0 },
+      { question: 'Ходить est un verbe de mouvement ?', options: ['Déterminé', 'Indéterminé', 'Réfléchi', 'Impersonnel'], reponse: 1 },
+      { question: '"Выставка" — c\'est ?', options: ['Conférence', 'Exposition', 'Réunion', 'Fête'], reponse: 1 },
+      { question: 'Quel cas après "благодаря" (grâce à) ?', options: ['Génitif', 'Datif', 'Instrumental', 'Prépositionnel'], reponse: 1 },
+      { question: '"Достижение" signifie ?', options: ['Échec', 'Réussite', 'Départ', 'Arrivée'], reponse: 1 },
+      { question: '"Однако" signifie ?', options: ['Donc', 'Cependant', 'Parce que', 'Puis'], reponse: 1 }
+    ]
+  },
+  c1: {
+    titre: '💎 Examen C1 - Avancé',
+    desc: '5 questions pour valider le niveau C1 : nuances, subordonnées, vocabulaire soutenu.',
+    duree: '~3 minutes',
+    questions: [
+      { question: '"Несмотря на" signifie ?', options: ['Grâce à', 'Malgré', 'À cause de', 'Pendant'], reponse: 1 },
+      { question: '"Исследование" — c\'est ?', options: ['Recherche', 'Enseignement', 'Développement', 'Découverte'], reponse: 0 },
+      { question: '"Следовательно" signifie ?', options: ['Par conséquent', 'Cependant', 'D\'ailleurs', 'Autrement'], reponse: 0 },
+      { question: '"Предусмотреть" — c\'est ?', options: ['Prévoir', 'Prévenir', 'Préparer', 'Présenter'], reponse: 0 },
+      { question: '"Вследствие" signifie ?', options: ['Malgré', 'En raison de', 'Afin de', 'Au lieu de'], reponse: 1 }
+    ]
+  },
+  c2: {
+    titre: '👑 Examen C2 - Maîtrise',
+    desc: '5 questions pour valider le niveau C2 : vocabulaire littéraire, expressions avancées.',
+    duree: '~3 minutes',
+    questions: [
+      { question: '"Благосостояние" signifie ?', options: ['Bien-être', 'Richesse', 'Santé', 'Bonheur'], reponse: 0 },
+      { question: '"Достопримечательность" — c\'est ?', options: ['Monument', 'Site touristique', 'Musée', 'Paysage'], reponse: 1 },
+      { question: '"Осуществить" signifie ?', options: ['Essayer', 'Réaliser', 'Commencer', 'Terminer'], reponse: 1 },
+      { question: '"Неотъемлемый" — c\'est ?', options: ['Séparable', 'Intégral', 'Nécessaire', 'Important'], reponse: 1 },
+      { question: '"Преимущественно" signifie ?', options: ['Principalement', 'Secondairement', 'Également', 'Rarement'], reponse: 0 }
+    ]
+  }
+};
+</script>
+<script>
+// State
+var currentExam = null;
+var currentQuestion = 0;
+var score = 0;
+var reponses = [];
+var placementResults = null;
+
+function startExam(examId) {
+  currentExam = examId;
+  currentQuestion = 0;
+  score = 0;
+  reponses = [];
+  placementResults = null;
+  
+  var data = examData[examId];
+  
+  // Hide info, show exam
+  document.getElementById('exam-info').style.display = 'none';
+  document.getElementById('exam-content').style.display = 'block';
+  document.getElementById('exam-result').style.display = 'none';
+  
+  showQuestion();
+}
+
+function showQuestion() {
+  var data = examData[currentExam];
+  var q = data.questions[currentQuestion];
+  var total = data.questions.length;
+  
+  var html = '';
+  html += '<div class="exam-progress-bar">';
+  html += '  <div class="exam-progress-fill" style="width:' + ((currentQuestion / total) * 100) + '%"></div>';
+  html += '</div>';
+  html += '<p class="exam-counter">Question ' + (currentQuestion + 1) + ' / ' + total + '</p>';
+  html += '<div class="exam-question-card">';
+  html += '  <p class="exam-q-text">' + q.question + '</p>';
+  html += '  <div class="exam-options">';
+  for (var i = 0; i < q.options.length; i++) {
+    html += '    <button class="exam-opt-btn" onclick="repondre(' + i + ')">' + q.options[i] + '</button>';
+  }
+  html += '  </div>';
+  html += '</div>';
+  
+  document.getElementById('exam-content').innerHTML = html;
+}
+
+function repondre(index) {
+  var data = examData[currentExam];
+  var q = data.questions[currentQuestion];
+  
+  // Disable all buttons
+  document.querySelectorAll('.exam-opt-btn').forEach(function(b) { b.disabled = true; });
+  
+  var btns = document.querySelectorAll('.exam-opt-btn');
+  
+  if (index === q.reponse) {
+    btns[index].classList.add('correct');
+    score++;
+  } else {
+    btns[index].classList.add('wrong');
+    btns[q.reponse].classList.add('correct');
+  }
+  
+  // Store response for placement
+  reponses.push({ question: currentQuestion, correct: index === q.reponse, niveau: q.niveau || null });
+  
+  // Next question or finish
+  setTimeout(function() {
+    currentQuestion++;
+    if (currentQuestion < data.questions.length) {
+      showQuestion();
+    } else {
+      finishExam();
+    }
+  }, 1000);
+}
+
+function finishExam() {
+  var data = examData[currentExam];
+  var total = data.questions.length;
+  var pct = Math.round((score / total) * 100);
+  
+  var html = '';
+  
+  if (currentExam === 'placement') {
+    // Placement test: calculate level recommendation
+    var niveauScores = { a1: { correct: 0, total: 0 }, a2: { correct: 0, total: 0 }, b1: { correct: 0, total: 0 }, b2: { correct: 0, total: 0 }, c1: { correct: 0, total: 0 }, c2: { correct: 0, total: 0 } };
+    
+    for (var i = 0; i < reponses.length; i++) {
+      var r = reponses[i];
+      if (r.niveau && niveauScores[r.niveau]) {
+        niveauScores[r.niveau].total++;
+        if (r.correct) niveauScores[r.niveau].correct++;
+      }
+    }
+    
+    // Calculate weighted score for each level
+    var weightedScores = {};
+    var bestLevel = 'a1';
+    var bestScore = -1;
+    var levelOrder = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+    var levelNames = { a1: 'A1 - Débutant', a2: 'A2 - Élémentaire', b1: 'B1 - Intermédiaire', b2: 'B2 - Intermédiaire avancé', c1: 'C1 - Avancé', c2: 'C2 - Maîtrise' };
+    var levelEmojis = { a1: '🌱', a2: '🌿', b1: '🌳', b2: '🌟', c1: '💎', c2: '👑' };
+    
+    for (var l = 0; l < levelOrder.length; l++) {
+      var lvl = levelOrder[l];
+      var ns = niveauScores[lvl];
+      if (ns.total > 0) {
+        weightedScores[lvl] = Math.round((ns.correct / ns.total) * 100);
+        if (weightedScores[lvl] >= 60 && l > bestLevelIndex(levelOrder, bestLevel)) {
+          // Check if previous levels also passed
+          var allPrevPassed = true;
+          for (var p = 1; p <= l; p++) {
+            var prevLvl = levelOrder[p];
+            if (niveauScores[prevLvl] && niveauScores[prevLvl].total > 0 && (niveauScores[prevLvl].correct / niveauScores[prevLvl].total) < 0.4) {
+              allPrevPassed = false;
+            }
+          }
+          if (allPrevPassed) {
+            bestLevel = lvl;
+            bestScore = weightedScores[lvl];
+          }
+        }
+      }
+    }
+    
+    // Fallback: find highest level with >60% where all previous are >40%
+    var recommended = 'a1';
+    for (var l2 = levelOrder.length - 1; l2 >= 0; l2--) {
+      var lvl2 = levelOrder[l2];
+      if (weightedScores[lvl2] && weightedScores[lvl2] >= 60) {
+        var ok = true;
+        for (var p2 = 0; p2 < l2; p2++) {
+          var pl = levelOrder[p2];
+          if (weightedScores[pl] !== undefined && weightedScores[pl] < 40) { ok = false; break; }
+        }
+        if (ok) { recommended = lvl2; break; }
+      }
+    }
+    
+    placementResults = { scores: weightedScores, recommended: recommended };
+    
+    // Build result HTML
+    html += '<div class="result-placement">';
+    html += '  <h2>🎯 Résultat du test de placement</h2>';
+    html += '  <p class="result-global">Score global : <strong>' + score + '/' + total + '</strong> (' + pct + '%)</p>';
+    
+    // Bar chart by level
+    html += '  <div class="level-chart">';
+    html += '    <h3>📊 Résultats par niveau</h3>';
+    for (var l3 = 0; l3 < levelOrder.length; l3++) {
+      var lvl3 = levelOrder[l3];
+      var s = weightedScores[lvl3] || 0;
+      var barColor = s >= 60 ? 'var(--mint)' : (s >= 40 ? 'var(--gold)' : 'var(--coral)');
+      var isRec = (lvl3 === recommended);
+      html += '    <div class="chart-row ' + (isRec ? 'recommended' : '') + '">';
+      html += '      <span class="chart-label">' + levelEmojis[lvl3] + ' ' + lvl3.toUpperCase() + '</span>';
+      html += '      <div class="chart-bar-bg"><div class="chart-bar" style="width:' + s + '%;background:' + barColor + '"></div></div>';
+      html += '      <span class="chart-value">' + s + '%</span>';
+      if (isRec) html += '      <span class="chart-badge">✅ Recommandé</span>';
+      html += '    </div>';
+    }
+    html += '  </div>';
+    
+    // Recommendation
+    html += '  <div class="recommendation-card">';
+    html += '    <h3>🎯 Notre recommandation</h3>';
+    html += '    <p>Commence par le niveau <strong>' + levelEmojis[recommended] + ' ' + levelNames[recommended] + '</strong> !</p>';
+    html += '    <div class="reco-links">';
+    html += '      <a href="apprentissage.html" class="btn btn-primary">📚 Voir les cours ' + recommended.toUpperCase() + '</a>';
+    html += '      <button class="btn btn-secondary" onclick="startExam(\'' + recommended + '\')">📝 Passer l\'examen ' + recommended.toUpperCase() + '</button>';
+    html += '      <button class="btn btn-outline" onclick="showExamInfo(\'placement\')">🔄 Recommencer le test</button>';
+    html += '    </div>';
+    html += '  </div>';
+    html += '</div>';
+  } else {
+    // Regular exam result
+    var levelNames = { a1: 'A1 - Débutant', a2: 'A2 - Élémentaire', b1: 'B1 - Intermédiaire', b2: 'B2 - Intermédiaire avancé', c1: 'C1 - Avancé', c2: 'C2 - Maîtrise' };
+    var levelEmojis = { a1: '🌱', a2: '🌿', b1: '🌳', b2: '🌟', c1: '💎', c2: '👑' };
+    
+    var grade = pct >= 90 ? 'Félicitations ! 🏆' : (pct >= 70 ? 'Bravo ! 🌟' : (pct >= 50 ? 'Pas mal ! Continue 🌸' : 'Continue à apprendre ! 💪'));
+    
+    html += '<div class="result-exam">';
+    html += '  <div class="result-header">';
+    html += '    <span class="result-emoji">' + (pct >= 70 ? '🎉' : '💪') + '</span>';
+    html += '    <h2>Résultat ' + levelEmojis[currentExam] + ' ' + levelNames[currentExam] + '</h2>';
+    html += '  </div>';
+    html += '  <div class="result-score-circle">';
+    html += '    <span class="result-pct">' + pct + '%</span>';
+    html += '    <span class="result-label">' + score + '/' + total + '</span>';
+    html += '  </div>';
+    html += '  <p class="result-grade">' + grade + '</p>';
+    html += '  <div class="result-links">';
+    html += '    <button class="btn btn-primary" onclick="startExam(\'' + currentExam + '\')">🔄 Recommencer</button>';
+    
+    // Suggest next level if passed
+    var levelOrder = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
+    var idx = levelOrder.indexOf(currentExam);
+    if (pct >= 60 && idx >= 0 && idx < levelOrder.length - 1) {
+      var nextLvl = levelOrder[idx + 1];
+      html += '    <button class="btn btn-secondary" onclick="showExamInfo(\'' + nextLvl + '\')">➡️ Niveau ' + nextLvl.toUpperCase() + '</button>';
+    } else if (pct < 60) {
+      html += '    <a href="apprentissage.html" class="btn btn-secondary">📚 Revoir les cours</a>';
+    }
+    html += '    <button class="btn btn-outline" onclick="showExamInfo(\'placement\')">🎯 Test de placement</button>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  
+  document.getElementById('exam-result').innerHTML = html;
+  document.getElementById('exam-content').style.display = 'none';
+  document.getElementById('exam-result').style.display = 'block';
+}
+
+function bestLevelIndex(order, level) {
+  for (var i = 0; i < order.length; i++) {
+    if (order[i] === level) return i;
+  }
+  return 0;
+}
+
+function showExamInfo(examId) {
+  currentExam = null;
+  var data = examData[examId];
+  
+  // Update tabs
+  document.querySelectorAll('.exam-tab').forEach(function(t) { t.classList.remove('active'); });
+  var activeTab = document.querySelector('.exam-tab[data-exam="' + examId + '"]');
+  if (activeTab) activeTab.classList.add('active');
+  
+  var html = '';
+  html += '<div class="exam-info-card">';
+  html += '  <h2>' + data.titre + '</h2>';
+  html += '  <p>' + data.desc + '</p>';
+  html += '  <p class="exam-duree">⏱️ ' + data.duree + ' · ' + data.questions.length + ' questions</p>';
+  
+  if (examId === 'placement') {
+    html += '  <div class="placement-benefits">';
+    html += '    <p>🌸 <strong>Ce test va :</strong></p>';
+    html += '    <ul>';
+    html += '      <li>🎯 Évaluer ton niveau actuel</li>';
+    html += '      <li>📊 Analyser tes forces par domaine</li>';
+    html += '      <li>📚 Te recommander le bon cours</li>';
+    html += '      <li>🗺️ T\'orienter vers le parcours idéal</li>';
+    html += '    </ul>';
+    html += '  </div>';
+  }
+  
+  html += '  <button class="btn btn-primary btn-start" onclick="startExam(\'' + examId + '\')">🚀 Commencer l\'examen</button>';
+  html += '</div>';
+  
+  document.getElementById('exam-info').innerHTML = html;
+  document.getElementById('exam-info').style.display = 'block';
+  document.getElementById('exam-content').style.display = 'none';
+  document.getElementById('exam-result').style.display = 'none';
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  showExamInfo('placement');
+  
+  // Tab click handlers
+  document.querySelectorAll('.exam-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      if (currentExam !== null) {
+        if (!confirm('Un examen est en cours. Veux-tu vraiment changer ?')) return;
+      }
+      showExamInfo(this.dataset.exam);
+    });
+  });
+});
+</script>
+<script>
+// Navigation accordéenne
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.dataset.nav;
+      var subs = document.getElementById('nav-' + id);
+      var isOpen = subs.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.nav-subs').forEach(function(s) { s.classList.remove('open'); });
+      document.querySelectorAll('.nav-group-btn').forEach(function(b) { b.classList.remove('active'); });
+      // Toggle current
+      if (!isOpen) {
+        subs.classList.add('open');
+        this.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+<script>(function(){var s=document.getElementById('splash'),b=document.getElementById('splash-btn');if(localStorage.getItem('splashDismissed')){s.classList.add('hidden');}else if(b){b.addEventListener('click',function(){s.classList.add('hidden');localStorage.setItem('splashDismissed','true');});}})();</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .then(function(reg) { console.log('✅ SW enregistré'); })
+    .catch(function(err) { console.error('❌ Erreur SW:', err); });
+}
+</script>
+</body>
+</html>

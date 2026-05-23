@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎨 Color Match — Русский</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+.color-game { max-width: 500px; margin: 0 auto; text-align: center; padding: 1rem; }
+.color-display { width: 180px; height: 180px; border-radius: 50%; margin: 1.5rem auto; border: 3px solid var(--gold); box-shadow: 0 0 40px rgba(201,169,110,0.2); transition: all 0.3s ease; }
+.color-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.5rem 0; }
+.color-btn { background: var(--card-bg); border: 2px solid var(--border-subtle); color: var(--cream); padding: 1rem; border-radius: 12px; font-size: 1.2rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-text); }
+.color-btn:hover { border-color: var(--pink); transform: scale(1.05); }
+.color-btn.correct { background: rgba(168,230,207,0.2); border-color: var(--mint); color: var(--mint); }
+.color-btn.wrong { background: rgba(255,107,107,0.2); border-color: var(--coral); color: var(--coral); }
+.color-btn:disabled { opacity: 0.7; cursor: default; }
+.color-score { font-size: 1.1rem; color: var(--gold); margin: 0.5rem 0; }
+.color-round { color: var(--text-muted); font-size: 0.9rem; }
+.color-feedback { font-size: 1.3rem; font-weight: 700; padding: 0.8rem; border-radius: 8px; margin: 0.5rem 0; }
+.result-game { text-align: center; padding: 2rem; animation: fadeIn 0.4s ease; }
+.result-game h2 { font-family: var(--font-title); font-size: 2rem; color: var(--cream); margin-bottom: 1rem; }
+.result-game .big-score { font-size: 4rem; font-family: var(--font-title); color: var(--gold); }
+.result-game .stars { font-size: 2rem; margin: 0.5rem 0; }
+@media (max-width: 480px) { .color-display { width: 130px; height: 130px; } .color-btn { font-size: 1rem; padding: 0.8rem; } }
+</style>
+</head>
+<body>
+<!-- Floating decorations -->
+<div class="deco-sparkle" style="top:20px;right:30px;">✨</div>
+<div class="deco-heart" style="bottom:30px;left:20px;">💕</div>
+<div class="deco-sparkle" style="bottom:100px;right:40px;animation-delay:1s;">🌸</div>
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-rose">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B0000"/>
+            <stop offset="60%" stop-color="#CC0000"/>
+            <stop offset="100%" stop-color="#FF1A1A"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CC0000"/>
+            <stop offset="70%" stop-color="#8B0000"/>
+            <stop offset="100%" stop-color="#4A0E2E"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D5A27"/>
+            <stop offset="100%" stop-color="#1A3A15"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 130 Q95 150 100 185" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 155 L88 148 L97 152" fill="#2D5A27" stroke="#1A3A15" stroke-width="0.5"/>
+        <path d="M100 165 Q120 155 125 170 Q115 175 100 165Z" fill="#3A7A33" stroke="#2D5A27" stroke-width="0.8"/>
+        <path d="M100 165 Q115 160 120 168" fill="none" stroke="#2D5A27" stroke-width="0.5"/>
+        <path d="M100 45 Q60 35 50 70 Q45 90 65 100 Q55 120 75 130 Q90 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 45 Q140 35 150 70 Q155 90 135 100 Q145 120 125 130 Q110 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 55 Q70 50 60 80 Q55 100 75 110 Q80 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 55 Q130 50 140 80 Q145 100 125 110 Q120 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 65 Q75 65 70 90 Q68 105 85 110 Q90 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <path d="M100 65 Q125 65 130 90 Q132 105 115 110 Q110 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <ellipse cx="100" cy="90" rx="15" ry="18" fill="#8B0000"/>
+        <ellipse cx="100" cy="90" rx="10" ry="12" fill="#6B0000"/>
+        <ellipse cx="100" cy="90" rx="5" ry="7" fill="#4A0000"/>
+        <circle cx="65" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="135" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="100" cy="45" r="1.5" fill="#FFD700" opacity="0.4"/>
+        <circle cx="55" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+        <circle cx="145" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+      </svg>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="mascot">🦊</div>
+    </div>
+    <div class="splash-quote-ru">"Есть в мире только одно счастье — <br>любить и быть любимым."</div>
+    <div class="splash-quote-fr">"Il n'y a qu'un seul bonheur dans ce monde — <br>aimer et être aimé."</div>
+    <div class="splash-quote-en">"There is only one happiness in the world — <br>to love and to be loved."</div>
+    <button id="splash-btn" class="splash-button">
+      <span class="splash-btn-text">C'est parti mon amour ! 🌸</span>
+      <span class="splash-btn-sub">Clique pour commencer l'aventure 🦊✨</span>
+    </button>
+  </div>
+</div>
+
+<div id="particles"></div>
+<header>
+  <div class="header-content">
+    <div class="header-ornament">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q30 0 50 10 Q70 20 100 10 Q130 0 150 10 Q170 20 200 10" fill="none" stroke="url(#ornGrad)" stroke-width="0.8"/>
+        <circle cx="100" cy="10" r="2" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1 class="title">Russian with Lamia</h1>
+    <p class="subtitle">Le russe est la langue de l'amour 💕 — apprends-le avec passion, un mot doux à la fois... 🦊🌸</p>
+    <nav>
+      <a href="index.html" class="nav-home">🏠 Accueil</a>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="apprentissage">
+          📚 Apprentissage <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-apprentissage">
+          <a href="apprentissage.html" class="nav-subs-featured">📖 Cours</a>
+          <a href="alphabet.html">🔤 Alphabet</a>
+          <a href="flashcards.html">🃏 Flashcards</a>
+          <a href="prononciation.html">🎤 Prononciation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="jeux">
+          🎮 Jeux <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-jeux">
+          <a href="quiz.html">❓ Quiz</a>
+          <a href="hangman.html">💀 Pendu</a>
+          <a href="listening.html">👂 Écoute</a>
+          <a href="memory-match.html">🧠 Memory</a>
+          <a href="color-match.html" class="nav-subs-new">🎨 Color Match</a>
+          <a href="word-scramble.html" class="nav-subs-new">🔤 Word Scramble</a>
+          <a href="phrase-puzzle.html" class="nav-subs-new">🧩 Phrase Puzzle</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="progression">
+          📊 Progression <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-progression">
+          <a href="parcours.html">🧭 Parcours</a>
+          <a href="exam.html">📝 Examen</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-ornament bottom">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8B4B8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#E8B4B8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8B4B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q40 0 80 10 Q120 20 160 10 Q180 5 200 10" fill="none" stroke="url(#ornGrad2)" stroke-width="0.6"/>
+        <circle cx="40" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="120" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="160" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main>
+<section class="color-game">
+  <div class="container">
+    <h1>🎨 Color Match</h1>
+    <p class="subtitle">Reconnais la couleur et trouve son nom en russe ! ⏱️ 8 secondes par question</p>
+    <div id="colorGame">
+      <p class="color-round" id="colorRound">1 / 12</p>
+      <p class="color-score" id="colorScore">🌟 0</p>
+      <div class="color-display" id="colorDisplay"></div>
+      <div class="color-options" id="colorOptions"></div>
+      <div class="color-feedback" id="colorFeedback"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-ornament">
+    <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="footerOrn" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 10 Q25 5 50 10 Q75 15 100 10 Q125 5 150 10 Q175 15 200 10" fill="none" stroke="url(#footerOrn)" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="footer-content">
+    <p class="footer-brand">Russian with Lamia</p>
+    <p class="footer-russian">С любовью к русскому языку</p>
+    <div class="footer-divider">
+      <svg viewBox="0 0 100 8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 4 Q25 0 50 4 Q75 8 100 4" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="50" cy="4" r="1.5" fill="#C9A96E" opacity="0.3"/>
+      </svg>
+    </div>
+    <p class="footer-copy">Fait avec 💕 pour toi — Russian with Lamia 2026</p>
+  </div>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="4" x2="20" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="4" x2="4" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script>
+
+var colorData = [
+  { russe: 'Красный', hex: '#FF0000' },
+  { russe: 'Синий', hex: '#2563EB' },
+  { russe: 'Зелёный', hex: '#16A34A' },
+  { russe: 'Жёлтый', hex: '#FACC15' },
+  { russe: 'Белый', hex: '#F8FAFC' },
+  { russe: 'Чёрный', hex: '#1E293B' },
+  { russe: 'Розовый', hex: '#EC4899' },
+  { russe: 'Фиолетовый', hex: '#8B5CF6' },
+  { russe: 'Оранжевый', hex: '#F97316' },
+  { russe: 'Коричневый', hex: '#92400E' },
+  { russe: 'Серый', hex: '#94A3B8' },
+  { russe: 'Голубой', hex: '#38BDF8' }
+];
+
+var colorRound = 0;
+var colorScore = 0;
+var colorQuestions = [];
+var colorTotal = 10;
+var colorTimer = null;
+var colorTimeLeft = 0;
+var colorAnswered = false;
+
+function initColorGame() {
+  colorRound = 0;
+  colorScore = 0;
+  document.getElementById('colorGame').innerHTML = `
+    <div style="text-align:center;padding:2rem;">
+      <p style="font-size:1.2rem;color:var(--cream);margin-bottom:0.5rem;">Trouve le nom russe de la couleur !</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.5rem;">🎯 10 couleurs · ⏱️ 8 secondes · ⚡ Bonus vitesse</p>
+      <button class="btn btn-primary" onclick="startColorGame()">🚀 Commencer</button>
+    </div>
+  `;
+}
+
+function shuffleArray(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function startColorGame() {
+  colorRound = 0;
+  colorScore = 0;
+  colorQuestions = shuffleArray([...colorData]).slice(0, colorTotal);
+  showColorQuestion();
+}
+
+function showColorQuestion() {
+  if (colorRound >= colorTotal) { endColorGame(); return; }
+  
+  var q = colorQuestions[colorRound];
+  // Pick 3 wrong Russian names + the correct one
+  var wrong = colorData.filter(function(c) { return c.russe !== q.russe; });
+  wrong = shuffleArray(wrong).slice(0, 3);
+  var options = shuffleArray([q, ...wrong]);
+  
+  colorTimeLeft = 8;
+  colorAnswered = false;
+  
+  document.getElementById('colorGame').innerHTML = `
+    <p style="color:var(--text-muted);font-size:0.9rem;">${colorRound + 1} / ${colorTotal}</p>
+    <p style="color:var(--gold);font-size:1.1rem;">🌟 ${colorScore} pts</p>
+    <div class="color-display" style="background:${q.hex}; ${q.hex === '#F8FAFC' ? 'border-color:#94A3B8;' : ''} ${q.hex === '#1E293B' ? 'border-color:#64748B;' : ''}"></div>
+    <p style="font-size:1rem;color:var(--text-secondary);margin-bottom:0.5rem;">Quel est son nom en russe ?</p>
+    <div class="color-timer" id="colorTimer" style="width:100%;height:4px;background:rgba(255,245,240,0.1);border-radius:2px;margin-bottom:1rem;overflow:hidden;">
+      <div id="colorTimerBar" style="height:100%;width:100%;background:linear-gradient(90deg,var(--pink),var(--lavender));border-radius:2px;transition:width 1s linear;"></div>
+    </div>
+    <div class="color-options" id="colorOptions">
+      ${options.map(function(o, i) { return `<button class="color-btn" onclick="checkColor(${i}, '${o.russe}')">${o.russe}</button>`; }).join('')}
+    </div>
+    <div class="color-feedback" id="colorFeedback"></div>
+  `;
+  
+  // Start timer
+  var bar = document.getElementById('colorTimerBar');
+  colorTimer = setInterval(function() {
+    colorTimeLeft--;
+    if (bar) bar.style.width = (colorTimeLeft / 8 * 100) + '%';
+    if (colorTimeLeft <= 0 && !colorAnswered) {
+      clearInterval(colorTimer);
+      colorAnswered = true;
+      // Time's up - show correct answer
+      var btns = document.querySelectorAll('.color-btn');
+      btns.forEach(function(b) { b.disabled = true; });
+      btns.forEach(function(b) {
+        if (b.textContent === q.russe) b.classList.add('correct');
+      });
+      document.getElementById('colorFeedback').innerHTML = '⏰ Temps écoulé ! La bonne réponse : ' + q.russe + ' 🌸';
+      document.getElementById('colorFeedback').style.color = 'var(--gold)';
+      setTimeout(function() { colorRound++; showColorQuestion(); }, 1500);
+    }
+  }, 1000);
+}
+
+function checkColor(index, russe) {
+  if (colorAnswered) return;
+  clearInterval(colorTimer);
+  colorAnswered = true;
+  
+  var q = colorQuestions[colorRound];
+  var btns = document.querySelectorAll('.color-btn');
+  btns.forEach(function(b) { b.disabled = true; });
+  
+  var bonus = colorTimeLeft >= 5 ? 2 : 0; // Speed bonus: +2 if answered within 3 seconds (8-5=3)
+  
+  if (russe === q.russe) {
+    btns[index].classList.add('correct');
+    colorScore += 1 + bonus;
+    var bonusMsg = bonus > 0 ? ' ⚡ Vitesse +' + bonus + ' !' : '';
+    document.getElementById('colorFeedback').innerHTML = '✅ Bravo ! 🦊🌸' + bonusMsg;
+    document.getElementById('colorFeedback').style.color = 'var(--mint)';
+  } else {
+    btns[index].classList.add('wrong');
+    btns.forEach(function(b) { if (b.textContent === q.russe) b.classList.add('correct'); });
+    document.getElementById('colorFeedback').innerHTML = '❌ La bonne réponse : ' + q.russe + ' 🌸';
+    document.getElementById('colorFeedback').style.color = 'var(--coral)';
+  }
+  
+  setTimeout(function() {
+    colorRound++;
+    showColorQuestion();
+  }, 1500);
+}
+
+function endColorGame() {
+  var maxPts = colorTotal * 3;
+  var stars = colorScore >= 25 ? '⭐⭐⭐' : (colorScore >= 18 ? '⭐⭐' : (colorScore >= 10 ? '⭐' : '💪'));
+  var msg = colorScore >= 25 ? 'Magnifique ! Tu lis le russe comme un pro ! 🌈🏆' : (colorScore >= 18 ? 'Bravo ! Tu progresses vite ! 🌸' : 'Continue à pratiquer, tu vas y arriver ! 💕');
+  
+  document.getElementById('colorGame').innerHTML = `
+    <div class="result-game">
+      <h2>🎯 Résultat</h2>
+      <div class="stars">${stars}</div>
+      <div class="big-score">${colorScore}/${maxPts}</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem;">(1 pt par bonne réponse · ⚡ bonus vitesse +2 pts)</p>
+      <p style="color:var(--cream);font-size:1.2rem;margin:1rem 0;">${msg}</p>
+      <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startColorGame()">🔄 Rejouer</button>
+        <a href="apprentissage.html" class="btn btn-secondary">📚 Voir les cours</a>
+      </div>
+    </div>
+  `;
+}
+
+initColorGame();
+
+
+// Navigation accordéenne
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.dataset.nav;
+      var subs = document.getElementById('nav-' + id);
+      var isOpen = subs.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.nav-subs').forEach(function(s) { s.classList.remove('open'); });
+      document.querySelectorAll('.nav-group-btn').forEach(function(b) { b.classList.remove('active'); });
+      // Toggle current
+      if (!isOpen) {
+        subs.classList.add('open');
+        this.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+<script>(function(){var s=document.getElementById('splash'),b=document.getElementById('splash-btn');if(localStorage.getItem('splashDismissed')){s.classList.add('hidden');}else if(b){b.addEventListener('click',function(){s.classList.add('hidden');localStorage.setItem('splashDismissed','true');});}})();</script>
+</body>
+</html>

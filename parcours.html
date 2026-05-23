@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcours — Русский</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+.streak-bar {
+      background: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+      border-radius: var(--radius-xl);
+      padding: 1.2rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      border: 2px solid rgba(255,143,171,0.2);
+    }
+    .streak-item .streak-value {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+    .streak-item .streak-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .streak-fire { font-size: 2rem; animation: float 2s ease-in-out infinite; }
+
+    .xp-bar-bg {
+      background: rgba(255,143,171,0.15);
+      border-radius: 20px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      transition: width 0.8s ease;
+    }
+    .xp-text { font-size: 0.8rem; color: var(--text-secondary); text-align: center; margin-top: 0.25rem; }
+
+    .skill-tree { position: relative; padding: 1rem 0; }
+    .tier-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .tier-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.5rem 1.5rem;
+      background: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+      border: 2px solid rgba(255,143,171,0.2);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 500px;
+    }
+    .tier-header:hover { border-color: var(--pink); transform: translateY(-2px); }
+    .tier-header.active { border-color: var(--pink); box-shadow: var(--shadow-glow); }
+    .tier-header.completed { background: linear-gradient(135deg, rgba(168, 230, 207, 0.15), rgba(168, 230, 207, 0.08)); border-color: var(--mint); }
+    .tier-header.locked { opacity: 0.5; filter: grayscale(0.4); }
+    .tier-icon { font-size: 2rem; }
+    .tier-info { flex: 1; }
+    .tier-info h3 { margin: 0; font-size: 1.1rem; color: var(--pink-dark); }
+    .tier-info p { margin: 0; color: var(--text-secondary); font-size: 0.85rem; }
+    .tier-status { font-size: 1.5rem; }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 0.75rem;
+    }
+    .lesson-node {
+      background: var(--card-bg);
+      border: 2px solid rgba(255,143,171,0.15);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 16px rgba(255,143,171,0.08);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .lesson-node:hover { border-color: var(--pink); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+    .lesson-node.active { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-light); }
+    .lesson-node.completed { background: linear-gradient(135deg, rgba(168, 230, 207, 0.12), rgba(168, 230, 207, 0.06)); border-color: var(--mint); opacity: 0.75; }
+    .lesson-node.locked { opacity: 0.4; filter: grayscale(0.5); cursor: not-allowed; }
+    .lesson-node .lesson-icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .lesson-node .lesson-title { font-size: 0.85rem; font-weight: 600; color: var(--pink-dark); }
+    .lesson-node .lesson-xp { font-size: 0.75rem; color: var(--pink); font-weight: 600; margin-top: 0.25rem; }
+
+    .lesson-panel {
+      background: linear-gradient(135deg, var(--white), var(--pink-light));
+      border: 2px solid rgba(255,143,171,0.2);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 2rem;
+      margin: 1.5rem 0;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+    .lesson-panel.visible { display: block; }
+    .lesson-panel h2 { text-align: center; margin-bottom: 0.5rem; color: var(--pink-dark); }
+    .lesson-panel .lesson-subtitle { text-align: center; color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+    .exercise-area { min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .exercise-question { font-size: 1.3rem; text-align: center; margin-bottom: 1.5rem; font-weight: 500; color: var(--pink-dark); }
+    .exercise-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 400px;
+    }
+    .exo-btn {
+      padding: 1rem 1.5rem;
+      font-size: 1.05rem;
+      border-radius: var(--radius-lg);
+      border: 2px solid rgba(255,143,171,0.2);
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-text);
+      box-shadow: 0 2px 8px rgba(255,143,171,0.05);
+    }
+    .exo-btn:hover { border-color: var(--pink); background: var(--pink-light); transform: translateY(-2px); }
+    .exo-btn.correct { border-color: var(--mint); background: rgba(168, 230, 207, 0.1); color: var(--mint); }
+    .exo-btn.wrong { border-color: var(--coral); background: rgba(255, 107, 107, 0.1); color: var(--coral); }
+    .exo-btn:disabled { cursor: default; opacity: 0.7; transform: none !important; }
+
+    .exo-feedback {
+      text-align: center;
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      margin-top: 1rem;
+      font-weight: 500;
+      min-height: 3rem;
+    }
+    .exo-feedback.success { background: rgba(168, 230, 207, 0.15); color: var(--mint); font-weight: 700; border: 2px solid var(--mint); }
+    .exo-feedback.error { background: rgba(255, 107, 107, 0.15); color: var(--coral); font-weight: 700; border: 2px solid var(--coral); }
+
+    .exo-progress-dots {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 1.5rem 0 1rem;
+    }
+    .exo-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255,143,171,0.2);
+      transition: all 0.3s ease;
+    }
+    .exo-dot.done { background: var(--mint); }
+    .exo-dot.current { background: var(--pink); transform: scale(1.3); box-shadow: 0 0 8px rgba(255,143,171,0.4); }
+
+    .lesson-result {
+      text-align: center;
+      padding: 2rem;
+      animation: slideIn 0.4s ease;
+    }
+    .lesson-result .result-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .lesson-result h3 { font-size: 1.8rem; color: var(--pink-dark); }
+    .lesson-result .xp-earned { font-size: 2rem; color: var(--pink); font-weight: 700; }
+
+    .speak-area { text-align: center; }
+    .speak-word { font-size: 3rem; font-family: Georgia, serif; color: var(--pink-dark); margin: 1rem 0; }
+    .mic-btn-large {
+      font-size: 3rem;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--pink);
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .mic-btn-large:hover { background: var(--pink-light); transform: scale(1.05); }
+    .mic-btn-large.listening { background: rgba(255, 107, 107, 0.1); border-color: var(--coral); animation: pulse-mic 1s infinite; }
+    .mic-btn-large:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+    .listen-btn-large {
+      font-size: 2.5rem;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid var(--pink);
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .listen-btn-large:hover { background: var(--pink-light); transform: scale(1.1); }
+
+    .letter-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    .letter-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--card-bg);
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: Georgia, serif;
+      color: var(--pink-dark);
+    }
+    .letter-chip:hover { background: var(--pink-light); transform: translateY(-2px); }
+    .letter-chip.used { opacity: 0.3; cursor: default; transform: none; }
+    .order-answer {
+      display: flex;
+      gap: 0.4rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-height: 50px;
+      margin: 1rem 0;
+      padding: 0.75rem;
+      border: 2px dashed rgba(255,143,171,0.3);
+      border-radius: 12px;
+      min-width: 200px;
+    }
+    .order-answer .letter-chip {
+      background: var(--lavender-light);
+      border-color: var(--lavender);
+      color: var(--lavender);
+    }
+    .order-answer .letter-chip:hover { background: rgba(216, 180, 254, 0.2); border-color: var(--coral); }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .badge-item {
+      text-align: center;
+      padding: 1rem;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(255,143,171,0.08);
+    }
+    .badge-item .badge-icon { font-size: 2.5rem; }
+    .badge-item .badge-name { font-size: 0.8rem; color: var(--text-secondary); }
+    .badge-item.unlocked { border: 2px solid var(--pink); }
+    .badge-item.locked { opacity: 0.4; filter: grayscale(0.8); }
+
+    .next-btn-area { text-align: center; margin-top: 1.5rem; }
+
+    .tier-line {
+      width: 3px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--pink), var(--lavender));
+      margin: 0 auto;
+    }
+    .tier-line.completed { background: var(--mint); }
+    .tier-line.locked { background: rgba(255, 245, 240, 0.15); }
+
+    @media (max-width: 600px) {
+      .streak-bar { gap: 1rem; padding: 0.75rem 1rem; flex-direction: column; }
+      .exercise-options { grid-template-columns: 1fr; }
+      .lessons-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<!-- Floating decorations -->
+<div class="deco-sparkle" style="top:20px;right:30px;">✨</div>
+<div class="deco-heart" style="bottom:30px;left:20px;">💕</div>
+<div class="deco-sparkle" style="bottom:100px;right:40px;animation-delay:1s;">🌸</div>
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-rose">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B0000"/>
+            <stop offset="60%" stop-color="#CC0000"/>
+            <stop offset="100%" stop-color="#FF1A1A"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CC0000"/>
+            <stop offset="70%" stop-color="#8B0000"/>
+            <stop offset="100%" stop-color="#4A0E2E"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D5A27"/>
+            <stop offset="100%" stop-color="#1A3A15"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 130 Q95 150 100 185" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 155 L88 148 L97 152" fill="#2D5A27" stroke="#1A3A15" stroke-width="0.5"/>
+        <path d="M100 165 Q120 155 125 170 Q115 175 100 165Z" fill="#3A7A33" stroke="#2D5A27" stroke-width="0.8"/>
+        <path d="M100 165 Q115 160 120 168" fill="none" stroke="#2D5A27" stroke-width="0.5"/>
+        <path d="M100 45 Q60 35 50 70 Q45 90 65 100 Q55 120 75 130 Q90 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 45 Q140 35 150 70 Q155 90 135 100 Q145 120 125 130 Q110 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 55 Q70 50 60 80 Q55 100 75 110 Q80 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 55 Q130 50 140 80 Q145 100 125 110 Q120 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 65 Q75 65 70 90 Q68 105 85 110 Q90 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <path d="M100 65 Q125 65 130 90 Q132 105 115 110 Q110 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <ellipse cx="100" cy="90" rx="15" ry="18" fill="#8B0000"/>
+        <ellipse cx="100" cy="90" rx="10" ry="12" fill="#6B0000"/>
+        <ellipse cx="100" cy="90" rx="5" ry="7" fill="#4A0000"/>
+        <circle cx="65" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="135" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="100" cy="45" r="1.5" fill="#FFD700" opacity="0.4"/>
+        <circle cx="55" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+        <circle cx="145" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+      </svg>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="mascot">🦊</div>
+    </div>
+    <div class="splash-quote-ru">"Есть в мире только одно счастье — <br>любить и быть любимым."</div>
+    <div class="splash-quote-fr">"Il n'y a qu'un seul bonheur dans ce monde — <br>aimer et être aimé."</div>
+    <div class="splash-quote-en">"There is only one happiness in the world — <br>to love and to be loved."</div>
+    <button id="splash-btn" class="splash-button">
+      <span class="splash-btn-text">C'est parti mon amour ! 🌸</span>
+      <span class="splash-btn-sub">Clique pour commencer l'aventure 🦊✨</span>
+    </button>
+  </div>
+</div>
+
+<div id="particles"></div>
+<header>
+  <div class="header-content">
+    <div class="header-ornament">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q30 0 50 10 Q70 20 100 10 Q130 0 150 10 Q170 20 200 10" fill="none" stroke="url(#ornGrad)" stroke-width="0.8"/>
+        <circle cx="100" cy="10" r="2" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1 class="title">Russian with Lamia</h1>
+    <p class="subtitle">Le russe est la langue de l'amour 💕 — apprends-le avec passion, un mot doux à la fois... 🦊🌸</p>
+    <nav>
+      <a href="index.html" class="nav-home">🏠 Accueil</a>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="apprentissage">
+          📚 Apprentissage <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-apprentissage">
+          <a href="apprentissage.html" class="nav-subs-featured">📖 Cours</a>
+          <a href="alphabet.html">🔤 Alphabet</a>
+          <a href="flashcards.html">🃏 Flashcards</a>
+          <a href="prononciation.html">🎤 Prononciation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="jeux">
+          🎮 Jeux <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-jeux">
+          <a href="quiz.html">❓ Quiz</a>
+          <a href="hangman.html">💀 Pendu</a>
+          <a href="listening.html">👂 Écoute</a>
+          <a href="memory-match.html">🧠 Memory</a>
+          <a href="color-match.html" class="nav-subs-new">🎨 Color Match</a>
+          <a href="word-scramble.html" class="nav-subs-new">🔤 Word Scramble</a>
+          <a href="phrase-puzzle.html" class="nav-subs-new">🧩 Phrase Puzzle</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="progression">
+          📊 Progression <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-progression">
+          <a href="parcours.html">🧭 Parcours</a>
+          <a href="exam.html">📝 Examen</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-ornament bottom">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8B4B8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#E8B4B8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8B4B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q40 0 80 10 Q120 20 160 10 Q180 5 200 10" fill="none" stroke="url(#ornGrad2)" stroke-width="0.6"/>
+        <circle cx="40" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="120" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="160" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main>
+<div class="container">
+      <h1>🗺️ Parcours d'apprentissage</h1>
+      <p class="subtitle">Suis le chemin progressif pour maîtriser le russe, une étape à la fois ! 🌸</p>
+
+      <!-- STREAK + XP BAR -->
+      <div class="streak-bar" id="streakBar">
+        <div class="streak-item">
+          <div class="streak-fire" id="streakEmoji">🔥</div>
+          <div class="streak-value" id="streakCount">0</div>
+          <div class="streak-label">jours de suite</div>
+        </div>
+        <div class="streak-item">
+          <div class="streak-value" id="niveauTitre">Débutant</div>
+          <div class="streak-label">Niveau</div>
+        </div>
+        <div style="flex:1;min-width:120px;">
+          <div class="xp-bar-bg">
+            <div class="xp-bar-fill" id="xpBar" style="width:0%"></div>
+          </div>
+          <div class="xp-text" id="xpText">0 / 100 XP</div>
+        </div>
+        <div class="streak-item">
+          <div class="streak-value" id="totalXp">0</div>
+          <div class="streak-label">Total XP</div>
+        </div>
+      </div>
+
+      <!-- SKILL TREE -->
+      <div class="skill-tree" id="skillTree"></div>
+
+      <!-- LESSON PANEL (hidden until a lesson is clicked) -->
+      <div class="lesson-panel" id="lessonPanel">
+        <div id="lessonContent"></div>
+      </div>
+    </div>
+</main>
+<footer>
+  <div class="footer-ornament">
+    <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="footerOrn" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 10 Q25 5 50 10 Q75 15 100 10 Q125 5 150 10 Q175 15 200 10" fill="none" stroke="url(#footerOrn)" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="footer-content">
+    <p class="footer-brand">Russian with Lamia</p>
+    <p class="footer-russian">С любовью к русскому языку</p>
+    <div class="footer-divider">
+      <svg viewBox="0 0 100 8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 4 Q25 0 50 4 Q75 8 100 4" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="50" cy="4" r="1.5" fill="#C9A96E" opacity="0.3"/>
+      </svg>
+    </div>
+    <p class="footer-copy">Fait avec 💕 pour toi — Russian with Lamia 2026</p>
+  </div>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="4" x2="20" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="4" x2="4" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script src="js/parcours.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initParcours);</script>
+<script>
+// Navigation accordéenne
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.dataset.nav;
+      var subs = document.getElementById('nav-' + id);
+      var isOpen = subs.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.nav-subs').forEach(function(s) { s.classList.remove('open'); });
+      document.querySelectorAll('.nav-group-btn').forEach(function(b) { b.classList.remove('active'); });
+      // Toggle current
+      if (!isOpen) {
+        subs.classList.add('open');
+        this.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+<script>(function(){var s=document.getElementById('splash'),b=document.getElementById('splash-btn');if(localStorage.getItem('splashDismissed')){s.classList.add('hidden');}else if(b){b.addEventListener('click',function(){s.classList.add('hidden');localStorage.setItem('splashDismissed','true');});}})();</script>
+</body>
+</html>

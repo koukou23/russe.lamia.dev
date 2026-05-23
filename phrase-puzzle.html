@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧩 Phrase Puzzle — Русский</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+.puzzle-game { max-width: 600px; margin: 0 auto; text-align: center; padding: 1rem; }
+.puzzle-french { font-size: 1.3rem; color: var(--text-secondary); font-style: italic; margin: 1.5rem 0; padding: 1.2rem; background: var(--card-bg); border-radius: 12px; border-left: 3px solid var(--gold); }
+.puzzle-tiles { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; min-height: 60px; padding: 1rem; background: var(--card-bg); border: 2px dashed rgba(201,169,110,0.15); border-radius: 12px; margin: 1rem 0; }
+.puzzle-tile { padding: 0.6rem 1rem; background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark)); border: 1px solid var(--gold); border-radius: 8px; color: var(--gold); cursor: pointer; font-size: 1rem; transition: all 0.2s; font-family: var(--font-text); }
+.puzzle-tile:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(201,169,110,0.2); }
+.puzzle-tile.used { opacity: 0.3; cursor: default; transform: none; }
+.puzzle-tile.placed { background: rgba(168,230,207,0.15); border-color: var(--mint); color: var(--mint); cursor: pointer; }
+.puzzle-tile.placed:hover { transform: translateY(-2px); }
+.puzzle-slot { display: flex; gap: 0.4rem; justify-content: center; flex-wrap: wrap; min-height: 50px; padding: 0.8rem; background: rgba(255,245,240,0.03); border-radius: 10px; margin: 0.5rem 0; }
+.puzzle-btn { padding: 0.6rem 1.5rem; border-radius: 10px; border: 1px solid var(--gold); background: var(--burgundy); color: var(--gold); cursor: pointer; font-family: var(--font-text); transition: all 0.2s; margin: 0.3rem; font-size: 0.95rem; }
+.puzzle-btn:hover { background: var(--burgundy-dark); color: var(--cream); }
+.puzzle-btn:disabled { opacity: 0.4; cursor: default; }
+@media (max-width: 480px) { .puzzle-tile { font-size: 0.85rem; padding: 0.4rem 0.7rem; } .puzzle-french { font-size: 1.1rem; } }
+</style>
+</head>
+<body>
+<!-- Floating decorations -->
+<div class="deco-sparkle" style="top:20px;right:30px;">✨</div>
+<div class="deco-heart" style="bottom:30px;left:20px;">💕</div>
+<div class="deco-sparkle" style="bottom:100px;right:40px;animation-delay:1s;">🌸</div>
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-rose">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B0000"/>
+            <stop offset="60%" stop-color="#CC0000"/>
+            <stop offset="100%" stop-color="#FF1A1A"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CC0000"/>
+            <stop offset="70%" stop-color="#8B0000"/>
+            <stop offset="100%" stop-color="#4A0E2E"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D5A27"/>
+            <stop offset="100%" stop-color="#1A3A15"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 130 Q95 150 100 185" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 155 L88 148 L97 152" fill="#2D5A27" stroke="#1A3A15" stroke-width="0.5"/>
+        <path d="M100 165 Q120 155 125 170 Q115 175 100 165Z" fill="#3A7A33" stroke="#2D5A27" stroke-width="0.8"/>
+        <path d="M100 165 Q115 160 120 168" fill="none" stroke="#2D5A27" stroke-width="0.5"/>
+        <path d="M100 45 Q60 35 50 70 Q45 90 65 100 Q55 120 75 130 Q90 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 45 Q140 35 150 70 Q155 90 135 100 Q145 120 125 130 Q110 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 55 Q70 50 60 80 Q55 100 75 110 Q80 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 55 Q130 50 140 80 Q145 100 125 110 Q120 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 65 Q75 65 70 90 Q68 105 85 110 Q90 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <path d="M100 65 Q125 65 130 90 Q132 105 115 110 Q110 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <ellipse cx="100" cy="90" rx="15" ry="18" fill="#8B0000"/>
+        <ellipse cx="100" cy="90" rx="10" ry="12" fill="#6B0000"/>
+        <ellipse cx="100" cy="90" rx="5" ry="7" fill="#4A0000"/>
+        <circle cx="65" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="135" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="100" cy="45" r="1.5" fill="#FFD700" opacity="0.4"/>
+        <circle cx="55" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+        <circle cx="145" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+      </svg>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="mascot">🦊</div>
+    </div>
+    <div class="splash-quote-ru">"Есть в мире только одно счастье — <br>любить и быть любимым."</div>
+    <div class="splash-quote-fr">"Il n'y a qu'un seul bonheur dans ce monde — <br>aimer et être aimé."</div>
+    <div class="splash-quote-en">"There is only one happiness in the world — <br>to love and to be loved."</div>
+    <button id="splash-btn" class="splash-button">
+      <span class="splash-btn-text">C'est parti mon amour ! 🌸</span>
+      <span class="splash-btn-sub">Clique pour commencer l'aventure 🦊✨</span>
+    </button>
+  </div>
+</div>
+
+<div id="particles"></div>
+<header>
+  <div class="header-content">
+    <div class="header-ornament">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q30 0 50 10 Q70 20 100 10 Q130 0 150 10 Q170 20 200 10" fill="none" stroke="url(#ornGrad)" stroke-width="0.8"/>
+        <circle cx="100" cy="10" r="2" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1 class="title">Russian with Lamia</h1>
+    <p class="subtitle">Le russe est la langue de l'amour 💕 — apprends-le avec passion, un mot doux à la fois... 🦊🌸</p>
+    <nav>
+      <a href="index.html" class="nav-home">🏠 Accueil</a>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="apprentissage">
+          📚 Apprentissage <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-apprentissage">
+          <a href="apprentissage.html" class="nav-subs-featured">📖 Cours</a>
+          <a href="alphabet.html">🔤 Alphabet</a>
+          <a href="flashcards.html">🃏 Flashcards</a>
+          <a href="prononciation.html">🎤 Prononciation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="jeux">
+          🎮 Jeux <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-jeux">
+          <a href="quiz.html">❓ Quiz</a>
+          <a href="hangman.html">💀 Pendu</a>
+          <a href="listening.html">👂 Écoute</a>
+          <a href="memory-match.html">🧠 Memory</a>
+          <a href="color-match.html" class="nav-subs-new">🎨 Color Match</a>
+          <a href="word-scramble.html" class="nav-subs-new">🔤 Word Scramble</a>
+          <a href="phrase-puzzle.html" class="nav-subs-new">🧩 Phrase Puzzle</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="progression">
+          📊 Progression <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-progression">
+          <a href="parcours.html">🧭 Parcours</a>
+          <a href="exam.html">📝 Examen</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-ornament bottom">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8B4B8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#E8B4B8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8B4B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q40 0 80 10 Q120 20 160 10 Q180 5 200 10" fill="none" stroke="url(#ornGrad2)" stroke-width="0.6"/>
+        <circle cx="40" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="120" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="160" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main>
+<section class="puzzle-game">
+  <div class="container">
+    <h1>🧩 Phrase Puzzle</h1>
+    <p class="subtitle">Remets les mots dans l'ordre pour former une phrase russe correcte !</p>
+    <div id="puzzleGame"></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-ornament">
+    <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="footerOrn" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 10 Q25 5 50 10 Q75 15 100 10 Q125 5 150 10 Q175 15 200 10" fill="none" stroke="url(#footerOrn)" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="footer-content">
+    <p class="footer-brand">Russian with Lamia</p>
+    <p class="footer-russian">С любовью к русскому языку</p>
+    <div class="footer-divider">
+      <svg viewBox="0 0 100 8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 4 Q25 0 50 4 Q75 8 100 4" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="50" cy="4" r="1.5" fill="#C9A96E" opacity="0.3"/>
+      </svg>
+    </div>
+    <p class="footer-copy">Fait avec 💕 pour toi — Russian with Lamia 2026</p>
+  </div>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="4" x2="20" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="4" x2="4" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script>
+
+var puzzlePhrases = [
+  { fr: 'Je vais à l\'école', mots: ['Я', 'иду', 'в', 'школу'], diff: 1 },
+  { fr: 'J\'aime le russe', mots: ['Я', 'люблю', 'русский'], diff: 1 },
+  { fr: 'Où est la bibliothèque ?', mots: ['Где', 'библиотека'], diff: 1 },
+  { fr: 'Elle lit un livre', mots: ['Она', 'читает', 'книгу'], diff: 1 },
+  { fr: 'Nous parlons russe', mots: ['Мы', 'говорим', 'по-русски'], diff: 2 },
+  { fr: 'Aujourd\'hui il fait beau', mots: ['Сегодня', 'хорошая', 'погода'], diff: 2 },
+  { fr: 'Je veux voyager en Russie', mots: ['Я', 'хочу', 'путешествовать', 'в', 'Россию'], diff: 2 },
+  { fr: 'Mon ami habite à Moscou', mots: ['Мой', 'друг', 'живёт', 'в', 'Москве'], diff: 2 },
+  { fr: 'Elle est allée au théâtre hier', mots: ['Она', 'ходила', 'в', 'театр', 'вчера'], diff: 3 },
+  { fr: 'Je ne comprends pas cette phrase', mots: ['Я', 'не', 'понимаю', 'эту', 'фразу'], diff: 3 },
+  { fr: 'Nous nous sommes rencontrés l\'année dernière', mots: ['Мы', 'познакомились', 'в', 'прошлом', 'году'], diff: 3 },
+  { fr: 'Pourriez-vous m\'aider s\'il vous plaît ?', mots: ['Не', 'могли', 'бы', 'вы', 'мне', 'помочь'], diff: 3 }
+];
+
+var puzzleRound = 0;
+var puzzleScore = 0;
+var puzzleTotal = 6;
+var puzzleList = [];
+var puzzleCurrentMots = [];
+var puzzlePlaced = [];
+
+function shuffleArray(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function initPuzzle() {
+  document.getElementById('puzzleGame').innerHTML = `
+    <div style="text-align:center;padding:2rem;">
+      <p style="font-size:1.2rem;color:var(--cream);margin-bottom:1.5rem;">Reconstruis la phrase russe à partir de la traduction française !<br><span style="font-size:0.9rem;color:var(--text-muted);">Clique sur les mots dans le bon ordre 🧩</span></p>
+      <button class="btn btn-primary" onclick="startPuzzle()">🚀 Commencer</button>
+    </div>
+  `;
+}
+
+function startPuzzle() {
+  puzzleRound = 0;
+  puzzleScore = 0;
+  puzzleList = shuffleArray([...puzzlePhrases]).slice(0, puzzleTotal);
+  showPuzzle();
+}
+
+function showPuzzle() {
+  if (puzzleRound >= puzzleTotal) { endPuzzle(); return; }
+  
+  var p = puzzleList[puzzleRound];
+  puzzleCurrentMots = shuffleArray([...p.mots]);
+  puzzlePlaced = [];
+  
+  var diffLabel = p.diff === 1 ? 'Facile 🌱' : (p.diff === 2 ? 'Moyen 🌿' : 'Difficile 🌳');
+  
+  document.getElementById('puzzleGame').innerHTML = `
+    <p style="color:var(--text-muted);font-size:0.9rem;">${puzzleRound + 1} / ${puzzleTotal} · ${diffLabel}</p>
+    <p class="puzzle-score" style="color:var(--gold);font-size:1.1rem;">🌟 ${puzzleScore} pts</p>
+    <div class="puzzle-french">${p.fr}</div>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:0.3rem;">🧩 Ta réponse :</p>
+    <div class="puzzle-slot" id="puzzleSlot"></div>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:0.3rem;">Mots disponibles :</p>
+    <div class="puzzle-tiles" id="puzzleTiles"></div>
+    <div style="margin-top:0.8rem;">
+      <button class="puzzle-btn" onclick="puzzleReset()">🔄 Réinitialiser</button>
+      <button class="puzzle-btn" onclick="puzzleCheck()">✅ Vérifier</button>
+    </div>
+    <div id="puzzleFeedback" style="margin-top:1rem;font-size:1.1rem;font-weight:700;"></div>
+  `;
+  
+  renderPuzzle();
+}
+
+function renderPuzzle() {
+  var tilesHtml = puzzleCurrentMots.map(function(m, i) {
+    return m ? '<div class="puzzle-tile" onclick="puzzlePick(' + i + ')">' + m + '</div>' : '';
+  }).join('');
+  
+  var placedHtml = puzzlePlaced.map(function(m, i) {
+    return '<div class="puzzle-tile placed" onclick="puzzleReturn(' + i + ')">' + m + '</div>';
+  }).join('');
+  
+  var slotEl = document.getElementById('puzzleSlot');
+  var tilesEl = document.getElementById('puzzleTiles');
+  if (slotEl) slotEl.innerHTML = placedHtml || '<span style="color:var(--text-muted);font-size:0.8rem;">Clique sur les mots ci-dessous</span>';
+  if (tilesEl) tilesEl.innerHTML = tilesHtml || '<span style="color:var(--text-muted);font-size:0.8rem;">Tous les mots sont placés</span>';
+}
+
+function puzzlePick(index) {
+  if (!puzzleCurrentMots[index]) return;
+  puzzlePlaced.push(puzzleCurrentMots[index]);
+  puzzleCurrentMots[index] = null;
+  renderPuzzle();
+}
+
+function puzzleReturn(index) {
+  var m = puzzlePlaced[index];
+  if (!m) return;
+  for (var i = 0; i < puzzleCurrentMots.length; i++) {
+    if (puzzleCurrentMots[i] === null) { puzzleCurrentMots[i] = m; break; }
+  }
+  puzzlePlaced.splice(index, 1);
+  renderPuzzle();
+}
+
+function puzzleReset() {
+  var p = puzzleList[puzzleRound];
+  puzzleCurrentMots = shuffleArray([...p.mots]);
+  puzzlePlaced = [];
+  renderPuzzle();
+  document.getElementById('puzzleFeedback').textContent = '';
+}
+
+function puzzleCheck() {
+  var p = puzzleList[puzzleRound];
+  var feedback = document.getElementById('puzzleFeedback');
+  
+  if (puzzlePlaced.length !== p.mots.length) {
+    feedback.textContent = '⚠️ Tous les mots ne sont pas placés !';
+    feedback.style.color = 'var(--gold)';
+    return;
+  }
+  
+  var isCorrect = true;
+  for (var i = 0; i < p.mots.length; i++) {
+    if (puzzlePlaced[i] !== p.mots[i]) { isCorrect = false; break; }
+  }
+  
+  if (isCorrect) {
+    var pts = p.diff === 1 ? 5 : (p.diff === 2 ? 8 : 12);
+    puzzleScore += pts;
+    feedback.innerHTML = '✅ Parfait ! +' + pts + ' pts 🦊🌸<br><span style="font-size:0.9rem;font-weight:400;">' + p.fr + ' → ' + p.mots.join(' ') + '</span>';
+    feedback.style.color = 'var(--mint)';
+    setTimeout(function() {
+      puzzleRound++;
+      showPuzzle();
+    }, 2000);
+  } else {
+    feedback.innerHTML = '❌ Pas tout à fait... <span style="font-size:0.85rem;font-weight:400;">( Réessaie en changeant l\'ordre ! )</span>';
+    feedback.style.color = 'var(--coral)';
+  }
+}
+
+function endPuzzle() {
+  var maxPts = puzzleList.reduce(function(sum, p) { return sum + (p.diff === 1 ? 5 : (p.diff === 2 ? 8 : 12)); }, 0);
+  var stars = puzzleScore >= maxPts * 0.9 ? '⭐⭐⭐' : (puzzleScore >= maxPts * 0.6 ? '⭐⭐' : (puzzleScore >= maxPts * 0.3 ? '⭐' : '💪'));
+  var msg = puzzleScore >= maxPts * 0.9 ? 'Exceptionnel ! Tu maîtrises la syntaxe russe ! 🏆' : (puzzleScore >= maxPts * 0.6 ? 'Bravo ! Tu progresses bien ! 🌸' : 'Continue à pratiquer, tu vas progresser ! 💕');
+  
+  document.getElementById('puzzleGame').innerHTML = `
+    <div class="result-game">
+      <h2>🎯 Résultat</h2>
+      <div class="stars">${stars}</div>
+      <div class="big-score">${puzzleScore}/${maxPts}</div>
+      <p style="color:var(--cream);font-size:1.2rem;margin:1rem 0;">${msg}</p>
+      <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="startPuzzle()">🔄 Rejouer</button>
+        <a href="apprentissage.html" class="btn btn-secondary">📚 Voir les cours</a>
+      </div>
+    </div>
+  `;
+}
+
+initPuzzle();
+
+
+// Navigation accordéenne
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.dataset.nav;
+      var subs = document.getElementById('nav-' + id);
+      var isOpen = subs.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.nav-subs').forEach(function(s) { s.classList.remove('open'); });
+      document.querySelectorAll('.nav-group-btn').forEach(function(b) { b.classList.remove('active'); });
+      // Toggle current
+      if (!isOpen) {
+        subs.classList.add('open');
+        this.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+<script>(function(){var s=document.getElementById('splash'),b=document.getElementById('splash-btn');if(localStorage.getItem('splashDismissed')){s.classList.add('hidden');}else if(b){b.addEventListener('click',function(){s.classList.add('hidden');localStorage.setItem('splashDismissed','true');});}})();</script>
+</body>
+</html>

@@ -4,32 +4,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Memory Match — Русский</title>
-  <meta name="description" content="Jeu de memory pour apprendre le vocabulaire russe">
-  
-  <link rel="preload" href="assets/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/CormorantGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/audio/correct.mp3" as="audio" crossorigin>
-  <link rel="preload" href="assets/audio/incorrect.mp3" as="audio" crossorigin>
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" href="favicon.ico" sizes="any">
+  <style>
+
+  </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <a href="index.html" class="logo">Русский</a>
-      <nav>
-        <a href="index.html">Accueil</a>
-        <a href="adventure.html">Aventure</a>
-        <a href="prononciation.html">Prononciation</a>
-        <a href="memory-match.html">Memory</a>
-      </nav>
+<!-- Floating decorations -->
+<div class="deco-sparkle" style="top:20px;right:30px;">✨</div>
+<div class="deco-heart" style="bottom:30px;left:20px;">💕</div>
+<div class="deco-sparkle" style="bottom:100px;right:40px;animation-delay:1s;">🌸</div>
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-rose">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B0000"/>
+            <stop offset="60%" stop-color="#CC0000"/>
+            <stop offset="100%" stop-color="#FF1A1A"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CC0000"/>
+            <stop offset="70%" stop-color="#8B0000"/>
+            <stop offset="100%" stop-color="#4A0E2E"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D5A27"/>
+            <stop offset="100%" stop-color="#1A3A15"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 130 Q95 150 100 185" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 155 L88 148 L97 152" fill="#2D5A27" stroke="#1A3A15" stroke-width="0.5"/>
+        <path d="M100 165 Q120 155 125 170 Q115 175 100 165Z" fill="#3A7A33" stroke="#2D5A27" stroke-width="0.8"/>
+        <path d="M100 165 Q115 160 120 168" fill="none" stroke="#2D5A27" stroke-width="0.5"/>
+        <path d="M100 45 Q60 35 50 70 Q45 90 65 100 Q55 120 75 130 Q90 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 45 Q140 35 150 70 Q155 90 135 100 Q145 120 125 130 Q110 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 55 Q70 50 60 80 Q55 100 75 110 Q80 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 55 Q130 50 140 80 Q145 100 125 110 Q120 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 65 Q75 65 70 90 Q68 105 85 110 Q90 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <path d="M100 65 Q125 65 130 90 Q132 105 115 110 Q110 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <ellipse cx="100" cy="90" rx="15" ry="18" fill="#8B0000"/>
+        <ellipse cx="100" cy="90" rx="10" ry="12" fill="#6B0000"/>
+        <ellipse cx="100" cy="90" rx="5" ry="7" fill="#4A0000"/>
+        <circle cx="65" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="135" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="100" cy="45" r="1.5" fill="#FFD700" opacity="0.4"/>
+        <circle cx="55" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+        <circle cx="145" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+      </svg>
     </div>
-  </header>
+    <div style="margin-bottom:1.5rem;">
+      <div class="mascot">🦊</div>
+    </div>
+    <div class="splash-quote-ru">"Есть в мире только одно счастье — <br>любить и быть любимым."</div>
+    <div class="splash-quote-fr">"Il n'y a qu'un seul bonheur dans ce monde — <br>aimer et être aimé."</div>
+    <div class="splash-quote-en">"There is only one happiness in the world — <br>to love and to be loved."</div>
+    <button id="splash-btn" class="splash-button">
+      <span class="splash-btn-text">C'est parti mon amour ! 🌸</span>
+      <span class="splash-btn-sub">Clique pour commencer l'aventure 🦊✨</span>
+    </button>
+  </div>
+</div>
 
-  <main>
-    <section class="game-area">
+<div id="particles"></div>
+<header>
+  <div class="header-content">
+    <div class="header-ornament">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q30 0 50 10 Q70 20 100 10 Q130 0 150 10 Q170 20 200 10" fill="none" stroke="url(#ornGrad)" stroke-width="0.8"/>
+        <circle cx="100" cy="10" r="2" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1 class="title">Russian with Lamia</h1>
+    <p class="subtitle">Le russe est la langue de l'amour 💕 — apprends-le avec passion, un mot doux à la fois... 🦊🌸</p>
+    <nav>
+      <a href="index.html" class="nav-home">🏠 Accueil</a>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="apprentissage">
+          📚 Apprentissage <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-apprentissage">
+          <a href="apprentissage.html" class="nav-subs-featured">📖 Cours</a>
+          <a href="alphabet.html">🔤 Alphabet</a>
+          <a href="flashcards.html">🃏 Flashcards</a>
+          <a href="prononciation.html">🎤 Prononciation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="jeux">
+          🎮 Jeux <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-jeux">
+          <a href="quiz.html">❓ Quiz</a>
+          <a href="hangman.html">💀 Pendu</a>
+          <a href="listening.html">👂 Écoute</a>
+          <a href="memory-match.html">🧠 Memory</a>
+          <a href="color-match.html" class="nav-subs-new">🎨 Color Match</a>
+          <a href="word-scramble.html" class="nav-subs-new">🔤 Word Scramble</a>
+          <a href="phrase-puzzle.html" class="nav-subs-new">🧩 Phrase Puzzle</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="progression">
+          📊 Progression <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-progression">
+          <a href="parcours.html">🧭 Parcours</a>
+          <a href="exam.html">📝 Examen</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-ornament bottom">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8B4B8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#E8B4B8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8B4B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q40 0 80 10 Q120 20 160 10 Q180 5 200 10" fill="none" stroke="url(#ornGrad2)" stroke-width="0.6"/>
+        <circle cx="40" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="120" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="160" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main>
+<section class="game-area">
       <div class="container">
         <h1>🧠 Парное запоминание</h1>
         <p class="subtitle">Associez les mots russes à leur traduction française</p>
@@ -42,7 +158,6 @@
         
         <div class="mt-2">
           <button class="btn btn-primary" onclick="initJeu()">🔄 Nouvelle partie</button>
-          <a href="adventure.html" class="btn btn-outline" style="margin-left:8px;">📖 Dans l'aventure</a>
         </div>
       </div>
     </section>
@@ -52,16 +167,46 @@
         <button class="btn btn-outline" onclick="testerNotification()">🔔 Tester les notifications</button>
       </div>
     </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 Русский — Apprentissage ludique du russe</p>
+</main>
+<footer>
+  <div class="footer-ornament">
+    <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="footerOrn" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 10 Q25 5 50 10 Q75 15 100 10 Q125 5 150 10 Q175 15 200 10" fill="none" stroke="url(#footerOrn)" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="footer-content">
+    <p class="footer-brand">Russian with Lamia</p>
+    <p class="footer-russian">С любовью к русскому языку</p>
+    <div class="footer-divider">
+      <svg viewBox="0 0 100 8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 4 Q25 0 50 4 Q75 8 100 4" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="50" cy="4" r="1.5" fill="#C9A96E" opacity="0.3"/>
+      </svg>
     </div>
-  </footer>
+    <p class="footer-copy">Fait avec 💕 pour toi — Russian with Lamia 2026</p>
+  </div>
+</footer>
 
-  <script src="js/memory-match.js"></script>
-  <script>
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="4" x2="20" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="4" x2="4" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script src="js/memory-match.js"></script>
+<script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js')
         .then(reg => console.log('✅ SW enregistré'))
@@ -85,5 +230,27 @@
       }
     }
   </script>
+<script>
+// Navigation accordéenne
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.dataset.nav;
+      var subs = document.getElementById('nav-' + id);
+      var isOpen = subs.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.nav-subs').forEach(function(s) { s.classList.remove('open'); });
+      document.querySelectorAll('.nav-group-btn').forEach(function(b) { b.classList.remove('active'); });
+      // Toggle current
+      if (!isOpen) {
+        subs.classList.add('open');
+        this.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+<script>(function(){var s=document.getElementById('splash'),b=document.getElementById('splash-btn');if(localStorage.getItem('splashDismissed')){s.classList.add('hidden');}else if(b){b.addEventListener('click',function(){s.classList.add('hidden');localStorage.setItem('splashDismissed','true');});}})();</script>
 </body>
 </html>

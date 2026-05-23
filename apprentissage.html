@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Cours de russe — Русский</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+/* ===== LEARNING HUB ===== */
+.hub-title {
+  font-family: var(--font-title);
+  font-size: 2.8rem;
+  text-align: center;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.hub-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.level-tabs {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.level-tab {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: var(--font-text);
+  transition: all 0.3s ease;
+}
+
+.level-tab:hover {
+  border-color: var(--pink);
+  color: var(--cream);
+}
+
+.level-tab.active {
+  background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(201, 169, 110, 0.15);
+}
+
+.level-content {
+  animation: fadeIn 0.3s ease;
+}
+
+.level-header {
+  text-align: center;
+  padding: 2rem;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.5rem;
+}
+
+.level-title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+
+.level-desc {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.level-section {
+  margin-bottom: 2rem;
+}
+
+.level-section-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+}
+
+.level-objectifs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.8rem;
+}
+
+.level-objectifs li {
+  background: var(--card-bg);
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border-left: 3px solid var(--pink);
+  color: var(--cream);
+  font-size: 0.92rem;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.vocab-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vocab-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  opacity: 0.6;
+}
+
+.vocab-card:hover {
+  border-color: rgba(255, 143, 171, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 143, 171, 0.1);
+}
+
+.vocab-card h4 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--pink);
+  margin-bottom: 0.8rem;
+}
+
+.vocab-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.vocab-card li {
+  padding: 0.35rem 0;
+  color: var(--cream);
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 245, 240, 0.05);
+}
+
+.vocab-card li:last-child {
+  border-bottom: none;
+}
+
+.grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.grammar-card {
+  background: linear-gradient(135deg, rgba(74, 14, 46, 0.4), rgba(45, 10, 28, 0.4));
+  border: 1px solid rgba(201, 169, 110, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.grammar-card::after {
+  content: '📖';
+  position: absolute;
+  bottom: -5px;
+  right: 5px;
+  font-size: 2.5rem;
+  opacity: 0.1;
+}
+
+.grammar-card:hover {
+  border-color: rgba(201, 169, 110, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(201, 169, 110, 0.08);
+}
+
+.grammar-card h4 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.grammar-card p {
+  color: var(--cream);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.grammar-card .btn-small {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  background: var(--burgundy);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.grammar-card .btn-small:hover {
+  background: var(--burgundy-dark);
+  color: var(--cream);
+}
+
+.exercises-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.exercise-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.exercise-card::before {
+  content: '✏️';
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 1.5rem;
+  opacity: 0.15;
+}
+
+.ex-question {
+  font-size: 1.05rem;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+
+.ex-options {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ex-opt {
+  background: rgba(255, 245, 240, 0.06);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: var(--font-text);
+  transition: all 0.2s;
+}
+
+.ex-opt:hover {
+  background: rgba(255, 143, 171, 0.1);
+  border-color: var(--pink);
+  color: var(--cream);
+}
+
+.ex-opt.correct {
+  background: rgba(168, 230, 207, 0.2);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.ex-opt.wrong {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.ex-opt:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.ex-feedback {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ===== LEVEL BANNERS ===== */
+.level-banner {
+  position: relative;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+}
+
+.level-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 80%;
+}
+
+.level-banner-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.level-banner-title {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.level-banner-desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.5;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+}
+
+.level-banner-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  opacity: 0.15;
+  background: 
+    radial-gradient(circle at 80% 20%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 60% 50%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 90% 70%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 70% 90%, #fff 1px, transparent 1px);
+  background-size: 40px 40px, 30px 30px, 50px 50px, 35px 35px;
+}
+
+/* Level-specific gradients */
+.level-banner-a1 { background: linear-gradient(135deg, #2D7D46, #4CAF50, #81C784); }
+.level-banner-a2 { background: linear-gradient(135deg, #1B6FA0, #42A5F5, #90CAF9); }
+.level-banner-b1 { background: linear-gradient(135deg, #6A1B9A, #AB47BC, #CE93D8); }
+.level-banner-b2 { background: linear-gradient(135deg, #BF360C, #FF7043, #FFAB91); }
+.level-banner-c1 { background: linear-gradient(135deg, #4A148C, #7C4DFF, #B388FF); }
+.level-banner-c2 { background: linear-gradient(135deg, #880E4F, #E91E63, #F48FB1); }
+
+@media (max-width: 768px) {
+  .level-banner { padding: 1.5rem 1rem; min-height: 120px; }
+  .level-banner-title { font-size: 1.4rem; }
+  .level-banner-desc { font-size: 0.85rem; }
+  .level-banner-content { max-width: 100%; }
+  .level-banner-pattern { width: 40%; }
+}
+
+@media (max-width: 768px) {
+  .hub-title { font-size: 2rem; }
+  .level-tabs { gap: 0.3rem; }
+  .level-tab { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .grammar-grid { grid-template-columns: 1fr; }
+  .level-objectifs { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hub-title { font-size: 1.6rem; }
+  .level-title { font-size: 1.5rem; }
+}
+  </style>
+</head>
+<body>
+<!-- Floating decorations -->
+<div class="deco-sparkle" style="top:20px;right:30px;">✨</div>
+<div class="deco-heart" style="bottom:30px;left:20px;">💕</div>
+<div class="deco-sparkle" style="bottom:100px;right:40px;animation-delay:1s;">🌸</div>
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-rose">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8B0000"/>
+            <stop offset="60%" stop-color="#CC0000"/>
+            <stop offset="100%" stop-color="#FF1A1A"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CC0000"/>
+            <stop offset="70%" stop-color="#8B0000"/>
+            <stop offset="100%" stop-color="#4A0E2E"/>
+          </radialGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2D5A27"/>
+            <stop offset="100%" stop-color="#1A3A15"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 130 Q95 150 100 185" fill="none" stroke="url(#stemGrad)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M98 155 L88 148 L97 152" fill="#2D5A27" stroke="#1A3A15" stroke-width="0.5"/>
+        <path d="M100 165 Q120 155 125 170 Q115 175 100 165Z" fill="#3A7A33" stroke="#2D5A27" stroke-width="0.8"/>
+        <path d="M100 165 Q115 160 120 168" fill="none" stroke="#2D5A27" stroke-width="0.5"/>
+        <path d="M100 45 Q60 35 50 70 Q45 90 65 100 Q55 120 75 130 Q90 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 45 Q140 35 150 70 Q155 90 135 100 Q145 120 125 130 Q110 135 100 125" fill="url(#roseOuter)" opacity="0.9"/>
+        <path d="M100 55 Q70 50 60 80 Q55 100 75 110 Q80 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 55 Q130 50 140 80 Q145 100 125 110 Q120 125 100 115" fill="url(#roseOuter)" opacity="0.85"/>
+        <path d="M100 65 Q75 65 70 90 Q68 105 85 110 Q90 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <path d="M100 65 Q125 65 130 90 Q132 105 115 110 Q110 118 100 108" fill="url(#roseCenter)" opacity="0.9"/>
+        <ellipse cx="100" cy="90" rx="15" ry="18" fill="#8B0000"/>
+        <ellipse cx="100" cy="90" rx="10" ry="12" fill="#6B0000"/>
+        <ellipse cx="100" cy="90" rx="5" ry="7" fill="#4A0000"/>
+        <circle cx="65" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="135" cy="70" r="2" fill="#FFD700" opacity="0.6"/>
+        <circle cx="100" cy="45" r="1.5" fill="#FFD700" opacity="0.4"/>
+        <circle cx="55" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+        <circle cx="145" cy="95" r="1.5" fill="#FFD700" opacity="0.3"/>
+      </svg>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div class="mascot">🦊</div>
+    </div>
+    <div class="splash-quote-ru">"Есть в мире только одно счастье — <br>любить и быть любимым."</div>
+    <div class="splash-quote-fr">"Il n'y a qu'un seul bonheur dans ce monde — <br>aimer et être aimé."</div>
+    <div class="splash-quote-en">"There is only one happiness in the world — <br>to love and to be loved."</div>
+    <button id="splash-btn" class="splash-button">
+      <span class="splash-btn-text">C'est parti mon amour ! 🌸</span>
+      <span class="splash-btn-sub">Clique pour commencer l'aventure 🦊✨</span>
+    </button>
+  </div>
+</div>
+
+<div id="particles"></div>
+<header>
+  <div class="header-content">
+    <div class="header-ornament">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q30 0 50 10 Q70 20 100 10 Q130 0 150 10 Q170 20 200 10" fill="none" stroke="url(#ornGrad)" stroke-width="0.8"/>
+        <circle cx="100" cy="10" r="2" fill="#C9A96E" opacity="0.4"/>
+      </svg>
+    </div>
+    <h1 class="title">Russian with Lamia</h1>
+    <p class="subtitle">Le russe est la langue de l'amour 💕 — apprends-le avec passion, un mot doux à la fois... 🦊🌸</p>
+    <nav>
+      <a href="index.html" class="nav-home">🏠 Accueil</a>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="apprentissage">
+          📚 Apprentissage <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-apprentissage">
+          <a href="apprentissage.html" class="nav-subs-featured">📖 Cours</a>
+          <a href="alphabet.html">🔤 Alphabet</a>
+          <a href="flashcards.html">🃏 Flashcards</a>
+          <a href="prononciation.html">🎤 Prononciation</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="jeux">
+          🎮 Jeux <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-jeux">
+          <a href="quiz.html">❓ Quiz</a>
+          <a href="hangman.html">💀 Pendu</a>
+          <a href="listening.html">👂 Écoute</a>
+          <a href="memory-match.html">🧠 Memory</a>
+          <a href="color-match.html" class="nav-subs-new">🎨 Color Match</a>
+          <a href="word-scramble.html" class="nav-subs-new">🔤 Word Scramble</a>
+          <a href="phrase-puzzle.html" class="nav-subs-new">🧩 Phrase Puzzle</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-group-btn" data-nav="progression">
+          📊 Progression <span class="nav-arrow">▾</span>
+        </button>
+        <div class="nav-subs" id="nav-progression">
+          <a href="parcours.html">🧭 Parcours</a>
+          <a href="exam.html">📝 Examen</a>
+          <a href="dashboard.html">📊 Dashboard</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-ornament bottom">
+      <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ornGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E8B4B8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#E8B4B8" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#E8B4B8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 10 Q40 0 80 10 Q120 20 160 10 Q180 5 200 10" fill="none" stroke="url(#ornGrad2)" stroke-width="0.6"/>
+        <circle cx="40" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="120" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+        <circle cx="160" cy="10" r="1.5" fill="#E8B4B8" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+<main>
+<section class="learning-hub">
+  <div class="container">
+    <h1 class="hub-title">📚 Parcours d'Apprentissage</h1>
+    <p class="hub-subtitle">Choisis ton niveau et commence à apprendre le russe pas à pas ! 🌸</p>
+    
+    <!-- Level Tabs -->
+    <div class="level-tabs">
+      <button class="level-tab active" data-level="a1">🌱 A1</button>
+      <button class="level-tab" data-level="a2">🌿 A2</button>
+      <button class="level-tab" data-level="b1">🌳 B1</button>
+      <button class="level-tab" data-level="b2">🌟 B2</button>
+      <button class="level-tab" data-level="c1">💎 C1</button>
+      <button class="level-tab" data-level="c2">👑 C2</button>
+    </div>
+    
+    <!-- Level Content -->
+    <div id="level-content" class="level-content"></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-ornament">
+    <svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="footerOrn" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A96E" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C9A96E" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 10 Q25 5 50 10 Q75 15 100 10 Q125 5 150 10 Q175 15 200 10" fill="none" stroke="url(#footerOrn)" stroke-width="0.6"/>
+    </svg>
+  </div>
+  <div class="footer-content">
+    <p class="footer-brand">Russian with Lamia</p>
+    <p class="footer-russian">С любовью к русскому языку</p>
+    <div class="footer-divider">
+      <svg viewBox="0 0 100 8" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 4 Q25 0 50 4 Q75 8 100 4" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+        <circle cx="50" cy="4" r="1.5" fill="#C9A96E" opacity="0.3"/>
+      </svg>
+    </div>
+    <p class="footer-copy">Fait avec 💕 pour toi — Russian with Lamia 2026</p>
+  </div>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">
+      <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+        <line x1="4" y1="4" x2="20" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="4" x2="4" y2="20" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script>
+var coursData = {
+  a1: {
+    niveau: 'A1 - D\u00e9butant',
+    emoji: '\uD83C\uDF31',
+    description: 'Bienvenue dans le monde du russe ! Tu vas apprendre les bases : lire l\'alphabet cyrillique, te pr\u00e9senter, compter et comprendre les premiers mots. Avec Foxy \uD83E\uDD8A, tout devient facile !',
+    objectifs: ['Lire et \u00e9crire l\'alphabet cyrillique', 'Se pr\u00e9senter et saluer', 'Compter de 1 \u00e0 20', 'Conna\u00eetre les couleurs et la famille', 'Comprendre les genres (masculin/f\u00e9minin/neutre)'],
+    vocabulaire: [
+      { theme: '\uD83D\uDC4B Salutations', mots: ['\u041F\u0440\u0438\u0432\u0435\u0442 \u2014 Salut', '\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435 \u2014 Bonjour (formel)', '\u0414\u043E \u0441\u0432\u0438\u0434\u0430\u043D\u0438\u044F \u2014 Au revoir', '\u041F\u043E\u043A\u0430 \u2014 Salut (familier)', '\u0414\u043E\u0431\u0440\u043E\u0435 \u0443\u0442\u0440\u043E \u2014 Bonjour (matin)', '\u0414\u043E\u0431\u0440\u044B\u0439 \u0434\u0435\u043D\u044C \u2014 Bonjour (apr\u00E8s-midi)', '\u0414\u043E\u0431\u0440\u044B\u0439 \u0432\u0435\u0447\u0435\u0440 \u2014 Bonsoir', '\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u043E\u0439 \u043D\u043E\u0447\u0438 \u2014 Bonne nuit'] },
+      { theme: '\uD83D\uDD22 Nombres', mots: ['\u041E\u0434\u0438\u043D \u2014 Un', '\u0414\u0432\u0430 \u2014 Deux', '\u0422\u0440\u0438 \u2014 Trois', '\u0427\u0435\u0442\u044B\u0440\u0435 \u2014 Quatre', '\u041F\u044F\u0442\u044C \u2014 Cinq', '\u0428\u0435\u0441\u0442\u044C \u2014 Six', '\u0421\u0435\u043C\u044C \u2014 Sept', '\u0412\u043E\u0441\u0435\u043C\u044C \u2014 Huit', '\u0414\u0435\u0432\u044F\u0442\u044C \u2014 Neuf', '\u0414\u0435\u0441\u044F\u0442\u044C \u2014 Dix'] },
+      { theme: '\uD83C\uDFA8 Couleurs', mots: ['\u041A\u0440\u0430\u0441\u043D\u044B\u0439 \u2014 Rouge', '\u0421\u0438\u043D\u0438\u0439 \u2014 Bleu', '\u0417\u0435\u043B\u0451\u043D\u044B\u0439 \u2014 Vert', '\u0416\u0451\u043B\u0442\u044B\u0439 \u2014 Jaune', '\u0411\u0435\u043B\u044B\u0439 \u2014 Blanc', '\u0427\u0451\u0440\u043D\u044B\u0439 \u2014 Noir', '\u0420\u043E\u0437\u043E\u0432\u044B\u0439 \u2014 Rose', '\u0424\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u044B\u0439 \u2014 Violet'] },
+      { theme: '\uD83D\uDC6A Famille', mots: ['\u041C\u0430\u043C\u0430 \u2014 Maman', '\u041F\u0430\u043F\u0430 \u2014 Papa', '\u0411\u0440\u0430\u0442 \u2014 Fr\u00e8re', '\u0421\u0435\u0441\u0442\u0440\u0430 \u2014 S\u0153ur', '\u0411\u0430\u0431\u0443\u0448\u043A\u0430 \u2014 Grand-m\u00e8re', '\u0414\u0435\u0434\u0443\u0448\u043A\u0430 \u2014 Grand-p\u00e8re', '\u0414\u044F\u0434\u044F \u2014 Oncle', '\u0422\u0451\u0442\u044F \u2014 Tante'] }
+    ],
+    grammaire: [
+      { concept: '\uD83D\uDD24 Alphabet cyrillique', explication: 'Le russe utilise l\'alphabet cyrillique (33 lettres). Certaines ressemblent au latin (\u0410, \u041E, \u041A, \u041C, \u0422), d\'autres sont diff\u00e9rentes (\u0412, \u041D, \u0420, \u0421, \u0423).', lien: 'alphabet.html', lienTexte: '\u2192 Voir l\'alphabet complet' },
+      { concept: '\u26A7 Le genre des noms', explication: 'En russe, les noms ont un genre : masculin (consonne finale), f\u00e9minin (-a/-\u044F), neutre (-o/-\u0435). Le genre influence les adjectifs et les verbes au pass\u00e9.' },
+      { concept: '\u2753 Questions de base', explication: '\u041A\u0442\u043E ? (Qui ?), \u0427\u0442\u043E ? (Quoi/Que ?), \u0413\u0434\u0435 ? (O\u00f9 ?), \u041A\u043E\u0433\u0434\u0430 ? (Quand ?), \u041A\u0430\u043A ? (Comment ?), \u041F\u043E\u0447\u0435\u043C\u0443 ? (Pourquoi ?)' }
+    ],
+    exercices: [
+      { question: 'Comment dit-on "Bonjour" (formel) en russe ?', options: ['\u041F\u0440\u0438\u0432\u0435\u0442', '\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435', '\u041F\u043E\u043A\u0430', '\u0414\u043E\u0431\u0440\u044B\u0439'], reponse: 1 },
+      { question: 'Quel mot signifie "Rouge" ?', options: ['\u0421\u0438\u043D\u0438\u0439', '\u0417\u0435\u043B\u0451\u043D\u044B\u0439', '\u041A\u0440\u0430\u0441\u043D\u044B\u0439', '\u0416\u0451\u043B\u0442\u044B\u0439'], reponse: 2 },
+      { question: 'Comment dit-on "Maman" en russe ?', options: ['\u041F\u0430\u043F\u0430', '\u0421\u0435\u0441\u0442\u0440\u0430', '\u0411\u0430\u0431\u0443\u0448\u043A\u0430', '\u041C\u0430\u043C\u0430'], reponse: 3 },
+      { question: 'Combien de lettres dans l\'alphabet cyrillique russe ?', options: ['26', '31', '33', '29'], reponse: 2 }
+    ]
+  },
+  a2: {
+    niveau: 'A2 - \u00c9l\u00e9mentaire',
+    emoji: '\uD83C\uDF3F',
+    description: 'Tu commences \u00e0 tenir des conversations simples ! Apprends \u00e0 parler de ta journ\u00e9e, de la nourriture, et d\u00e9couvre les premiers cas russes. \uD83C\uDF38',
+    objectifs: ['Parler de sa routine quotidienne', 'Commander au restaurant', 'D\u00e9crire des personnes et objets', 'Utiliser le pluriel des noms', 'Comprendre les pr\u00e9positions de lieu'],
+    vocabulaire: [
+      { theme: '\uD83C\uDF7D\uFE0F Nourriture', mots: ['\u0425\u043B\u0435\u0431 \u2014 Pain', '\u041C\u043E\u043B\u043E\u043A\u043E \u2014 Lait', '\u0412\u043E\u0434\u0430 \u2014 Eau', '\u041C\u044F\u0441\u043E \u2014 Viande', '\u0420\u044B\u0431\u0430 \u2014 Poisson', '\u0424\u0440\u0443\u043A\u0442\u044B \u2014 Fruits', '\u041E\u0432\u043E\u0449\u0438 \u2014 L\u00e9gumes', '\u0427\u0430\u0439 \u2014 Th\u00e9', '\u041A\u043E\u0444\u0435 \u2014 Caf\u00e9'] },
+      { theme: '\uD83D\uDC55 V\u00eatements', mots: ['\u041F\u043B\u0430\u0442\u044C\u0435 \u2014 Robe', '\u0420\u0443\u0431\u0430\u0448\u043A\u0430 \u2014 Chemise', '\u0411\u0440\u044E\u043A\u0438 \u2014 Pantalon', '\u041A\u0443\u0440\u0442\u043A\u0430 \u2014 Veste', '\u0428\u0430\u043F\u043A\u0430 \u2014 Bonnet', '\u041E\u0431\u0443\u0432\u044C \u2014 Chaussures', '\u0428\u0430\u0440\u0444 \u2014 \u00c9charpe'] },
+      { theme: '\uD83C\uDF24\uFE0F La m\u00e9t\u00e9o', mots: ['\u0421\u043E\u043B\u043D\u0446\u0435 \u2014 Soleil', '\u0414\u043E\u0436\u0434\u044C \u2014 Pluie', '\u0421\u043D\u0435\u0433 \u2014 Neige', '\u0412\u0435\u0442\u0435\u0440 \u2014 Vent', '\u0422\u0435\u043F\u043B\u043E \u2014 Chaud', '\u0425\u043E\u043B\u043E\u0434\u043D\u043E \u2014 Froid', '\u041E\u0431\u043B\u0430\u0447\u043D\u043E \u2014 Nuageux'] },
+      { theme: '\uD83C\uDFD9\uFE0F En ville', mots: ['\u041C\u0430\u0433\u0430\u0437\u0438\u043D \u2014 Magasin', '\u0410\u043F\u0442\u0435\u043A\u0430 \u2014 Pharmacie', '\u0411\u043E\u043B\u044C\u043D\u0438\u0446\u0430 \u2014 H\u00f4pital', '\u0428\u043A\u043E\u043B\u0430 \u2014 \u00c9cole', '\u041F\u0430\u0440\u043A \u2014 Parc', '\u0420\u0435\u0441\u0442\u043E\u0440\u0430\u043D \u2014 Restaurant', '\u0412\u043E\u043A\u0437\u0430\u043B \u2014 Gare'] }
+    ],
+    grammaire: [
+      { concept: '\uD83D\uDCDA Le pluriel des noms', explication: 'Le pluriel se forme g\u00e9n\u00e9ralement avec -\u044B (masculin) ou -\u0438 (f\u00e9minin). Ex: \u0441\u0442\u043E\u043B \u2192 \u0441\u0442\u043E\u043B\u044B (table\u2192tables), \u043A\u043D\u0438\u0433\u0430 \u2192 \u043A\u043D\u0438\u0433\u0438 (livre\u2192livres).' },
+      { concept: '\uD83D\uDCCD Pr\u00e9positions de lieu', explication: '\u0412 (dans), \u041D\u0430 (sur), \u0423 (chez/pr\u00e8s de). \u0412 \u0448\u043A\u043E\u043B\u0435 (\u00e0 l\'\u00e9cole), \u041D\u0430 \u0441\u0442\u043E\u043B\u0435 (sur la table), \u0423 \u043C\u0435\u043D\u044F (chez moi).' },
+      { concept: '\uD83D\uDD04 Le verbe "\u0438\u0434\u0442\u0438" (aller)', explication: '\u042F \u0438\u0434\u0443 \u2014 Je vais, \u0422\u044B \u0438\u0434\u0451\u0448\u044C \u2014 Tu vas, \u041E\u043D/\u043E\u043D\u0430 \u0438\u0434\u0451\u0442 \u2014 Il/elle va, \u041C\u044B \u0438\u0434\u0451\u043C \u2014 Nous allons, \u0412\u044B \u0438\u0434\u0451\u0442\u0435 \u2014 Vous allez, \u041E\u043D\u0438 \u0438\u0434\u0443\u0442 \u2014 Ils vont.' }
+    ],
+    exercices: [
+      { question: 'Comment dit-on "pain" en russe ?', options: ['\u041C\u043E\u043B\u043E\u043A\u043E', '\u0425\u043B\u0435\u0431', '\u041C\u044F\u0441\u043E', '\u0412\u043E\u0434\u0430'], reponse: 1 },
+      { question: '"\u042F \u0438\u0434\u0443 \u0432 \u0448\u043A\u043E\u043B\u0443" signifie ?', options: ['Je vais au parc', 'Je vais \u00e0 l\'\u00e9cole', 'Je viens de l\'\u00e9cole', 'Je suis \u00e0 l\'\u00e9cole'], reponse: 1 },
+      { question: 'Le pluriel de "\u043A\u043D\u0438\u0433\u0430" (livre) est ?', options: ['\u041A\u043D\u0438\u0433\u0438', '\u041A\u043D\u0438\u0433\u044B', '\u041A\u043D\u0438\u0433\u0438', '\u041A\u043D\u0438\u0433\u0430'], reponse: 0 },
+      { question: 'Comment dit-on "Soleil" en russe ?', options: ['\u0414\u043E\u0436\u0434\u044C', '\u0421\u043D\u0435\u0433', '\u0412\u0435\u0442\u0435\u0440', '\u0421\u043E\u043B\u043D\u0446\u0435'], reponse: 3 }
+    ]
+  },
+  b1: {
+    niveau: 'B1 - Interm\u00e9diaire',
+    emoji: '\uD83C\uDF33',
+    description: 'Tu peux maintenant t\'exprimer sur des sujets familiers ! Place aux voyages, au travail, et \u00e0 la d\u00e9couverte des aspects verbaux. \u2728',
+    objectifs: ['Parler de ses voyages', 'Exprimer son opinion', 'Utiliser les aspects verbaux', 'Comprendre les cas (introduction)', 'Raconter des \u00e9v\u00e9nements pass\u00e9s'],
+    vocabulaire: [
+      { theme: '\u2708\uFE0F Voyages', mots: ['\u0411\u0438\u043B\u0435\u0442 \u2014 Billet', '\u041F\u043E\u0435\u0437\u0434 \u2014 Train', '\u0421\u0430\u043C\u043E\u043B\u0451\u0442 \u2014 Avion', '\u041E\u0442\u0435\u043B\u044C \u2014 H\u00f4tel', '\u041F\u0430\u0441\u043F\u043E\u0440\u0442 \u2014 Passeport', '\u0411\u0430\u0433\u0430\u0436 \u2014 Bagages', '\u041F\u043B\u044F\u0436 \u2014 Plage', '\u0413\u043E\u0440\u0430 \u2014 Montagne'] },
+      { theme: '\uD83D\uDCBC Travail', mots: ['\u0420\u0430\u0431\u043E\u0442\u0430 \u2014 Travail', '\u041E\u0444\u0438\u0441 \u2014 Bureau', '\u041A\u043E\u043B\u043B\u0435\u0433\u0430 \u2014 Coll\u00e8gue', '\u0412\u0441\u0442\u0440\u0435\u0447\u0430 \u2014 R\u00e9union', '\u0414\u043E\u0433\u043E\u0432\u043E\u0440 \u2014 Contrat', '\u0417\u0430\u0440\u043F\u043B\u0430\u0442\u0430 \u2014 Salaire'] },
+      { theme: '\uD83C\uDFE0 Maison', mots: ['\u041A\u0432\u0430\u0440\u0442\u0438\u0440\u0430 \u2014 Appartement', '\u041A\u043E\u043C\u043D\u0430\u0442\u0430 \u2014 Chambre', '\u041A\u0443\u0445\u043D\u044F \u2014 Cuisine', '\u0412\u0430\u043D\u043D\u0430\u044F \u2014 Salle de bain', '\u0421\u043F\u0430\u043B\u044C\u043D\u044F \u2014 Chambre \u00e0 coucher', '\u0414\u0432\u0435\u0440\u044C \u2014 Porte', '\u041E\u043A\u043D\u043E \u2014 Fen\u00eatre'] }
+    ],
+    grammaire: [
+      { concept: '\uD83D\uDD04 Les aspects verbaux', explication: 'En russe, chaque verbe a deux formes : imperfectif (action en cours, habituelle) et perfectif (action termin\u00e9e). Ex: \u0447\u0438\u0442\u0430\u0442\u044C (lire, en cours) / \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u0442\u044C (avoir lu, termin\u00e9).' },
+      { concept: '\uD83D\uDCCB Introduction aux cas', explication: 'Le russe a 6 cas : Nominatif (sujet), Accusatif (COD), G\u00e9nitif (possession), Datif (COI), Instrumental (moyen), Pr\u00e9positionnel (lieu). Chaque cas modifie la fin des mots.' }
+    ],
+    exercices: [
+      { question: 'Comment dit-on "billet" en russe ?', options: ['\u041F\u043E\u0435\u0437\u0434', '\u0411\u0438\u043B\u0435\u0442', '\u041E\u0442\u0435\u043B\u044C', '\u0411\u0430\u0433\u0430\u0436'], reponse: 1 },
+      { question: 'L\'imperfectif "\u0447\u0438\u0442\u0430\u0442\u044C" signifie ?', options: ['Avoir lu', 'Lire (en cours)', 'Finir de lire', 'Relire'], reponse: 1 },
+      { question: 'Combien y a-t-il de cas en russe ?', options: ['4', '5', '6', '7'], reponse: 2 }
+    ]
+  },
+  b2: {
+    niveau: 'B2 - Interm\u00e9diaire avanc\u00e9',
+    emoji: '\uD83C\uDF1F',
+    description: 'Tu ma\u00eetrises les bases et tu peux discuter de sujets abstraits. Il est temps d\'approfondir ta compr\u00e9hension de la culture et de la langue russes !',
+    objectifs: ['Comprendre des textes complexes', 'Participer \u00e0 des d\u00e9bats', 'Ma\u00eetriser les cas russes', 'Utiliser les verbes de mouvement', 'Comprendre les subordonn\u00e9es'],
+    vocabulaire: [
+      { theme: '\uD83C\uDFAD Culture', mots: ['\u0422\u0435\u0430\u0442\u0440 \u2014 Th\u00e9\u00e2tre', '\u041C\u0443\u0437\u0435\u0439 \u2014 Mus\u00e9e', '\u041A\u0438\u043D\u043E \u2014 Cin\u00e9ma', '\u041A\u043E\u043D\u0446\u0435\u0440\u0442 \u2014 Concert', '\u0412\u044B\u0441\u0442\u0430\u0432\u043A\u0430 \u2014 Exposition'] },
+      { theme: '\uD83D\uDCF0 M\u00e9dias', mots: ['\u0413\u0430\u0437\u0435\u0442\u0430 \u2014 Journal', '\u041D\u043E\u0432\u043E\u0441\u0442\u0438 \u2014 Actualit\u00e9s', '\u0421\u0442\u0430\u0442\u044C\u044F \u2014 Article', '\u0418\u043D\u0442\u0435\u0440\u0432\u044C\u044E \u2014 Interview'] }
+    ],
+    grammaire: [
+      { concept: '\uD83D\uDEB6 Verbes de mouvement', explication: 'Les verbes de mouvement ont deux formes : d\u00e9termin\u00e9e (direction pr\u00e9cise) et ind\u00e9termin\u00e9e (mouvement g\u00e9n\u00e9ral). Ex: \u0438\u0434\u0442\u0438 (aller \u00e0 pied, direction) / \u0445\u043E\u0434\u0438\u0442\u044C (marcher, g\u00e9n\u00e9ral).' }
+    ],
+    exercices: [
+      { question: 'Comment dit-on "th\u00e9\u00e2tre" en russe ?', options: ['\u041C\u0443\u0437\u0435\u0439', '\u041A\u0438\u043D\u043E', '\u0422\u0435\u0430\u0442\u0440', '\u041A\u043E\u043D\u0446\u0435\u0440\u0442'], reponse: 2 }
+    ]
+  },
+  c1: {
+    niveau: 'C1 - Avanc\u00e9',
+    emoji: '\uD83D\uDC8E',
+    description: 'Tu es presque bilingue ! \u00c0 ce niveau, tu peux comprendre des textes longs et exigeants, t\'exprimer spontan\u00e9ment et utiliser la langue de fa\u00e7on nuanc\u00e9e.',
+    objectifs: ['Comprendre des textes litt\u00e9raires', 'S\'exprimer avec aisance', 'Ma\u00eetriser les nuances', 'Comprendre l\'humour russe'],
+    grammaire: [
+      { concept: '\uD83D\uDD17 Les subordonn\u00e9es complexes', explication: 'Les phrases complexes avec \u043A\u043E\u0442\u043E\u0440\u044B\u0439 (qui/que), \u0447\u0442\u043E\u0431\u044B (pour que), \u0445\u043E\u0442\u044F (bien que) permettent d\'exprimer des id\u00e9es nuanc\u00e9es.' }
+    ],
+    exercices: []
+  },
+  c2: {
+    niveau: 'C2 - Ma\u00eetrise',
+    emoji: '\uD83D\uDC51',
+    description: 'F\u00e9licitations ! Tu as atteint le niveau de ma\u00eetrise. Tu peux comprendre tout ce que tu lis et entends, et t\'exprimer avec pr\u00e9cision et \u00e9l\u00e9gance.',
+    objectifs: ['Lire la litt\u00e9rature classique', 'Comprendre tous les registres', 'S\'exprimer comme un natif'],
+    grammaire: [
+      { concept: '\uD83C\uDFAF Les participes et g\u00e9rondifs', explication: 'Les participes (\u0447\u0438\u0442\u0430\u044E\u0449\u0438\u0439 \u2014 lisant) et g\u00e9rondifs (\u0447\u0438\u0442\u0430\u044F \u2014 en lisant) sont tr\u00e8s utilis\u00e9s en russe soutenu.' }
+    ],
+    exercices: []
+  }
+};
+
+function buildLevel(levelId) {
+  var data = coursData[levelId];
+  if (!data) return '';
+  
+  var html = '';
+  
+  // Header with visual banner
+  html += '<div class="level-banner level-banner-' + levelId + '">';
+  html += '  <div class="level-banner-content">';
+  html += '    <span class="level-banner-icon">' + data.emoji + '</span>';
+  html += '    <h2 class="level-banner-title">' + data.niveau + '</h2>';
+  html += '    <p class="level-banner-desc">' + data.description + '</p>';
+  html += '  </div>';
+  html += '  <div class="level-banner-pattern"></div>';
+  html += '</div>';
+  
+  // Objectives
+  if (data.objectifs && data.objectifs.length) {
+    html += '<div class="level-section">';
+    html += '  <h3 class="level-section-title">\uD83C\uDFAF Objectifs</h3>';
+    html += '  <ul class="level-objectifs">';
+    for (var i = 0; i < data.objectifs.length; i++) {
+      html += '    <li>' + data.objectifs[i] + '</li>';
+    }
+    html += '  </ul>';
+    html += '</div>';
+  }
+  
+  // Vocabulary
+  if (data.vocabulaire && data.vocabulaire.length) {
+    html += '<div class="level-section">';
+    html += '  <h3 class="level-section-title">\uD83D\uDCDD Vocabulaire</h3>';
+    html += '  <div class="vocab-grid">';
+    for (var v = 0; v < data.vocabulaire.length; v++) {
+      var theme = data.vocabulaire[v];
+      html += '    <div class="vocab-card">';
+      html += '      <h4>' + theme.theme + '</h4>';
+      html += '      <ul>';
+      for (var m = 0; m < theme.mots.length; m++) {
+        html += '        <li>' + theme.mots[m] + '</li>';
+      }
+      html += '      </ul>';
+      html += '    </div>';
+    }
+    html += '  </div>';
+    html += '</div>';
+  }
+  
+  // Grammar
+  if (data.grammaire && data.grammaire.length) {
+    html += '<div class="level-section">';
+    html += '  <h3 class="level-section-title">\uD83D\uDCD6 Grammaire</h3>';
+    html += '  <div class="grammar-grid">';
+    for (var g = 0; g < data.grammaire.length; g++) {
+      var gr = data.grammaire[g];
+      html += '    <div class="grammar-card">';
+      html += '      <h4>' + gr.concept + '</h4>';
+      html += '      <p>' + gr.explication + '</p>';
+      if (gr.lien) {
+        html += '      <a href="' + gr.lien + '" class="btn btn-small">' + gr.lienTexte + '</a>';
+      }
+      html += '    </div>';
+    }
+    html += '  </div>';
+    html += '</div>';
+  }
+  
+  // Exercises
+  if (data.exercices && data.exercices.length) {
+    html += '<div class="level-section">';
+    html += '  <h3 class="level-section-title">\u270F\uFE0F Exercices</h3>';
+    html += '  <div class="exercises-list">';
+    for (var e = 0; e < data.exercices.length; e++) {
+      var ex = data.exercices[e];
+      html += '    <div class="exercise-card" data-exercise="' + e + '">';
+      html += '      <p class="ex-question">' + (e+1) + '. ' + ex.question + '</p>';
+      html += '      <div class="ex-options">';
+      for (var o = 0; o < ex.options.length; o++) {
+        html += '        <button class="ex-opt" data-index="' + o + '">' + ex.options[o] + '</button>';
+      }
+      html += '      </div>';
+      html += '      <p class="ex-feedback" style="display:none;"></p>';
+      html += '    </div>';
+    }
+    html += '  </div>';
+    html += '</div>';
+  }
+  
+  return html;
+}
+
+function showLevel(levelId) {
+  // Update tabs
+  var tabs = document.querySelectorAll('.level-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.remove('active');
+  }
+  var activeTab = document.querySelector('.level-tab[data-level="' + levelId + '"]');
+  if (activeTab) activeTab.classList.add('active');
+  
+  // Build content
+  var content = document.getElementById('level-content');
+  content.innerHTML = buildLevel(levelId);
+  
+  // Attach exercise handlers
+  var opts = content.querySelectorAll('.ex-opt');
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].addEventListener('click', function() {
+      var card = this.closest('.exercise-card');
+      var idx = parseInt(card.dataset.exercise);
+      var activeTab = document.querySelector('.level-tab.active');
+      var levelId = activeTab.dataset.level;
+      var data = coursData[levelId];
+      var ex = data.exercices[idx];
+      var feedback = card.querySelector('.ex-feedback');
+      
+      // Disable all buttons
+      var allOpts = card.querySelectorAll('.ex-opt');
+      for (var j = 0; j < allOpts.length; j++) {
+        allOpts[j].disabled = true;
+      }
+      
+      var chosen = parseInt(this.dataset.index);
+      if (chosen === ex.reponse) {
+        this.classList.add('correct');
+        feedback.textContent = '\u2705 Bravo ! Bonne r\u00e9ponse ! \uD83E\uDD8A\uD83C\uDF38';
+        feedback.style.color = 'var(--mint)';
+      } else {
+        this.classList.add('wrong');
+        // Show correct answer
+        var correctOpts = card.querySelectorAll('.ex-opt');
+        correctOpts[ex.reponse].classList.add('correct');
+        feedback.textContent = '\u274C Oups ! La bonne r\u00e9ponse \u00e9tait : ' + ex.options[ex.reponse] + ' \uD83C\uDF38';
+        feedback.style.color = 'var(--coral)';
+      }
+      feedback.style.display = 'block';
+    });
+  }
+}
+
+// Init on page load
+document.addEventListener('DOMContentLoaded', function() {
+  showLevel('a1');
+  
+  // Tab click handlers
+  var tabs = document.querySelectorAll('.level-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener('click', function() {
+      showLevel(this.dataset.level);
+    });
+  }
+});
+</script>
+<script>
+// Navigation accord\u00e9enne
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.nav-group-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.dataset.nav;
+      var subs = document.getElementById('nav-' + id);
+      var isOpen = subs.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.nav-subs').forEach(function(s) { s.classList.remove('open'); });
+      document.querySelectorAll('.nav-group-btn').forEach(function(b) { b.classList.remove('active'); });
+      // Toggle current
+      if (!isOpen) {
+        subs.classList.add('open');
+        this.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+<script>(function(){var s=document.getElementById('splash'),b=document.getElementById('splash-btn');if(localStorage.getItem('splashDismissed')){s.classList.add('hidden');}else if(b){b.addEventListener('click',function(){s.classList.add('hidden');localStorage.setItem('splashDismissed','true');});}})();</script>
+</body>
+</html>
